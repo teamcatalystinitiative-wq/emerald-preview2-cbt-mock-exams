@@ -1,0 +1,2783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview CBT - Financial Regulations 1</title>
+  <style>
+:root{
+  --bg:#08150f;
+  --bg-2:#0d2018;
+  --panel:rgba(255,255,255,.08);
+  --panel-2:rgba(255,255,255,.12);
+  --line:rgba(255,255,255,.12);
+  --text:#ecfff6;
+  --muted:#b6d8c5;
+  --green:#16a34a;
+  --green-2:#22c55e;
+  --emerald:#10b981;
+  --yellow:#fbbf24;
+  --blue:#3b82f6;
+  --danger:#ef4444;
+  --grey:#6b7280;
+  --shadow:0 20px 50px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#06100b 30%,#08150f 100%);color:var(--text)}
+body{min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer;border:none}
+.hidden{display:none !important}
+.shell{max-width:1320px;margin:0 auto;padding:20px}
+.hero{
+  background:linear-gradient(135deg,rgba(16,185,129,.28),rgba(34,197,94,.12),rgba(59,130,246,.14));
+  border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:var(--shadow);backdrop-filter:blur(18px)
+}
+.hero h1{margin:0;font-size:clamp(1.6rem,3vw,2.5rem)}
+.hero p{margin:8px 0 0;color:var(--muted)}
+.credit{margin-top:12px;font-size:.95rem;color:#d8fff0}
+.grid{display:grid;gap:20px}
+.layout{grid-template-columns:minmax(0,1fr) 320px;align-items:start}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:20px;
+  box-shadow:var(--shadow);backdrop-filter:blur(16px)
+}
+.dashboard{
+  position:sticky;top:12px;z-index:20;display:grid;gap:12px;
+  grid-template-columns:repeat(4,minmax(0,1fr)) auto;
+  align-items:center;margin:16px 0
+}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-height:82px}
+.metric .label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:8px}
+.metric .value{font-weight:700;font-size:1.05rem;line-height:1.25}
+.timerBox{background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.25)}
+.finishBtn{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;border-radius:18px;padding:16px 18px;font-weight:800;min-height:82px;box-shadow:var(--shadow)}
+.finishBtn:disabled{opacity:.5;cursor:not-allowed}
+.questionCard{min-height:400px}
+.questionPrompt{font-size:1.15rem;line-height:1.7;margin:0 0 18px}
+.optionList{display:grid;gap:12px}
+.option{
+  display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:18px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);transition:.2s ease
+}
+.option:hover{transform:translateY(-1px);background:rgba(255,255,255,.07)}
+.option input{margin-top:4px;accent-color:var(--emerald)}
+.option.selected{border-color:rgba(34,197,94,.55);background:rgba(16,185,129,.12)}
+.navRow{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+.navBtn,.ghostBtn,.primaryBtn,.dangerBtn{
+  border-radius:16px;padding:13px 18px;font-weight:700
+}
+.navBtn,.ghostBtn{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--line)}
+.primaryBtn{background:linear-gradient(135deg,var(--emerald),var(--green));color:#fff}
+.dangerBtn{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff}
+.palette{position:sticky;top:116px}
+.paletteGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pill{
+  width:100%;aspect-ratio:1;border-radius:14px;font-weight:800;color:#fff;border:1px solid transparent;background:var(--grey)
+}
+.pill.current{background:var(--blue)}
+.pill.answered{background:var(--green)}
+.pill.visited{background:var(--yellow);color:#1f2937}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;font-size:.88rem;color:var(--muted)}
+.legendItem{display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:999px;background:var(--grey)}
+.dot.visited{background:var(--yellow)}
+.dot.answered{background:var(--green)}
+.dot.current{background:var(--blue)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--muted);font-size:.88rem}
+.authGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:grid;gap:8px}
+.field label{font-size:.92rem;color:var(--muted)}
+.field input,.field select{
+  width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);color:var(--text)
+}
+.notice{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted)}
+.notice strong{color:var(--text)}
+.statusRow{display:flex;flex-wrap:wrap;gap:10px}
+.resultGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.resultMetric{padding:16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.resultMetric h3{margin:0;color:var(--muted);font-size:.86rem}
+.resultMetric p{margin:10px 0 0;font-size:1.35rem;font-weight:800}
+.reviewItem{padding:18px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-top:14px}
+.reviewItem h4{margin:0 0 12px;font-size:1rem}
+.choiceTag{display:inline-block;padding:6px 10px;border-radius:999px;font-size:.82rem;margin:4px 8px 0 0;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.choiceTag.correct{background:rgba(34,197,94,.16);border-color:rgba(34,197,94,.4)}
+.choiceTag.wrong{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.4)}
+.choiceTag.missed{background:rgba(251,191,36,.16);border-color:rgba(251,191,36,.4);color:#fde68a}
+.banner{
+  margin-top:16px;padding:18px 20px;border-radius:18px;border:1px solid rgba(239,68,68,.3);
+  background:rgba(239,68,68,.12);font-weight:700
+}
+.modalBackdrop{
+  position:fixed;inset:0;background:rgba(3,7,5,.7);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100
+}
+.modal{
+  width:min(560px,100%);background:#0c1d16;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)
+}
+.modal h3{margin-top:0}
+.modalActions{display:flex;justify-content:flex-end;gap:12px;margin-top:18px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.small{font-size:.88rem;color:var(--muted)}
+.footerNote{padding:16px 0 40px;color:var(--muted);text-align:center}
+.lockView{text-align:center;padding:40px 20px}
+.lockView h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:8px}
+@media (max-width: 1024px){
+  .layout{grid-template-columns:1fr}
+  .palette{position:static}
+}
+@media (max-width: 820px){
+  .dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .finishBtn{grid-column:1/-1}
+  .authGrid,.resultGrid{grid-template-columns:1fr}
+}
+
+/* Mobile-safe patch */
+@media (max-width: 820px){
+  html,body{overflow-x:hidden !important}
+  body{padding-bottom:max(16px, env(safe-area-inset-bottom)) !important}
+  .shell,.container{padding:12px !important;padding-bottom:24px !important}
+  .hero,.card{padding:16px !important;border-radius:20px !important}
+  .layout,.exam-layout,.grid,.authGrid,.resultGrid,.gl-cards,.summary-grid{grid-template-columns:1fr !important}
+  .dashboard,.topbar{position:static !important;top:auto !important;grid-template-columns:1fr !important;align-items:stretch !important}
+  .metric,.timer,.timerBox{min-height:auto !important}
+  .question-card{min-height:auto !important;padding-bottom:18px !important;overflow:visible !important}
+  .questionText,.question-text{font-size:1rem !important;line-height:1.65 !important;word-break:break-word}
+  #optionsBox{display:grid !important;gap:10px !important}
+  .option{padding:12px !important;align-items:flex-start !important}
+  .navRow,.nav-row{position:static !important;display:grid !important;grid-template-columns:1fr !important;gap:10px !important;margin-top:16px !important}
+  .navRow .btn,.nav-row .btn,.navRow button,.nav-row button,.finishBtn,#prevBtn,#nextBtn,#finishBtn{width:100% !important;min-height:48px !important}
+  .palette{position:static !important;top:auto !important;order:2 !important}
+  .pal-grid{grid-template-columns:repeat(5,minmax(0,1fr)) !important}
+  .setup{max-width:none !important}
+  input,select,button{font-size:16px !important}
+}
+@media (max-width: 480px){
+  .shell,.container{padding:10px !important}
+  .hero h1{font-size:1.35rem !important}
+  .questionText,.question-text{font-size:.98rem !important}
+  .pal-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+  .pal-btn{height:40px !important}
+}
+
+</style>
+  <script>
+window.QUESTION_BANK = {
+  "GL 7-10": [
+    {
+      "id": 1,
+      "gradeLevel": "GL 7-10",
+      "question": "An Executive Officer on GL 07 is tasked with maintaining the departmental safe. He is informed by a colleague that his accountability for the funds in the safe ceases once he officially hands over the keys to a successor and leaves the office. Based on FR 111(c), what is the MOST accurate interpretation of his accountability?",
+      "options": [
+        "Accountability ends immediately upon the successful signing of the handing-over note by the successor",
+        "Accountability is transferred to the Internal Auditor who witnessed the handing-over process",
+        "Accountability does not cease by virtue of leaving office; he may be called upon at any time to account for his tenure",
+        "Liability is limited to the current financial year in which the officer served"
+      ],
+      "correctAnswer": "C",
+      "explanation": "According to FR 111(c), an officer's accountability does not cease simply because they have left office. They remain answerable for their actions and the management of funds during their tenure regardless of their current status. Distractor A is a common workplace misconception, but it is legally insufficient under the FR."
+    },
+    {
+      "id": 2,
+      "gradeLevel": "GL 7-10",
+      "question": "A GL 08 Accountant is assigned to a field office and is asked by his Director to bypass the Accountant-General's specification for a new departmental safe. The Director insists that a local welder can produce a cheaper alternative. What is the BEST administrative action for the Accountant to take according to FR 1106(ii)?",
+      "options": [
+        "Proceed with the local purchase to save the government money under the principle of economy",
+        "Inform the Director that specifications for safes and strong-rooms must first be obtained from the Accountant-General",
+        "Purchase the safe but ensure the Internal Auditor signs a waiver of specification",
+        "Request the Political Head (Minister) to approve the local specification in writing"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 1106(ii) explicitly states that specifications for safes, strong-rooms, and cash boxes must be obtained from the Accountant-General before procurement. Compliance is mandatory to ensure security standards are met."
+    },
+    {
+      "id": 3,
+      "gradeLevel": "GL 7-10",
+      "question": "During a surprise inspection, an Auditor-General’s representative demands access to the departmental safe and the Paper Money Register. The GL 09 officer in charge refuses, stating that such access requires 24 hours' notice. What is the STRONGEST implication of FR 110 in this scenario?",
+      "options": [
+        "The officer is correct; surprise inspections are limited to the Cash Book only",
+        "The Auditor-General must obtain a warrant from the Minister of Finance to access a safe",
+        "The Auditor-General or his representative shall have free access at all reasonable times to all books, safes, and security documents",
+        "Access is only permitted if the Accounting Officer (Permanent Secretary) is personally present"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 110 grants the Accountant-General and the Auditor-General free access at all reasonable times to all books of accounts, files, safes, and security documents. Denying access is a breach of this regulation."
+    },
+    {
+      "id": 4,
+      "gradeLevel": "GL 7-10",
+      "question": "A GL 10 Senior Executive Officer is queried by his superior for failing to reply to an audit enquiry within the stipulated timeframe. According to FR 123(p), what is the mandatory timeframe within which all public officers must reply to formal queries?",
+      "options": [
+        "48 hours",
+        "7 days",
+        "14 days",
+        "21 days"
+      ],
+      "correctAnswer": "D",
+      "explanation": "FR 123(p) specifically mandates that public officers must reply to formal queries or enquiries from the Accountant-General or Auditor-General within twenty-one days."
+    },
+    {
+      "id": 5,
+      "gradeLevel": "GL 7-10",
+      "question": "An officer on GL 09 is entrusted with the performance of certain financial duties but delegates these tasks to a subordinate on GL 07. A loss occurs due to the subordinate's negligence. Who is pecuniarily responsible according to FR 125?",
+      "options": [
+        "Only the subordinate on GL 07, as he was the one who performed the task",
+        "The officer on GL 09 is not relieved of his responsibility by virtue of the delegation",
+        "The Internal Auditor for failing to catch the error during the pre-payment audit",
+        "Both officers are relieved of responsibility if the delegation was in writing"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 125 is clear: No officer is relieved of their responsibility by delegating or entrusting the performance of their duties to a subordinate. The delegating officer remains pecuniarily responsible."
+    },
+    {
+      "id": 6,
+      "gradeLevel": "GL 7-10",
+      "question": "A Revenue Collector on GL 07 receives a cheque from a contractor for government services. Before accepting the cheque, which of the following actions is MOST required under FR 719?",
+      "options": [
+        "Ensure the cheque is made payable to the individual name of the Accounting Officer",
+        "Ensure the cheque is post-dated to the end of the current month",
+        "Satisfy himself as to the identity of the drawer and ensure the cheque is crossed Account Payee Only",
+        "Accept the cheque only if it includes a 10% administrative surcharge"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 719 requires that collectors satisfy themselves as to the identity of the drawer and ensure cheques are made payable to the Federal Government of Nigeria and crossed Not Negotiable and Account Payee Only."
+    },
+    {
+      "id": 7,
+      "gradeLevel": "GL 7-10",
+      "question": "A Federal Pay Office (FPO) is monitoring revenue collection. According to FR 213(ii), what is the ONLY permissible reason for making a withdrawal from a ministry's Revenue Account?",
+      "options": [
+        "To pay for urgent departmental overheads when the allocation is delayed",
+        "For the purpose of transferring the balance to the Consolidated Revenue Fund (CRF)",
+        "To settle outstanding Value Added Tax (VAT) liabilities to the FIRS",
+        "To provide an emergency cash advance for a project leader"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 213(ii) strictly prohibits any withdrawal from a revenue account other than for the purpose of transfer to the Consolidated Revenue Fund (CRF)."
+    },
+    {
+      "id": 8,
+      "gradeLevel": "GL 7-10",
+      "question": "A GL 08 Revenue Collector makes an entry error on an official government receipt. Which of the following is the MOST appropriate procedure to correct this under FR 216?",
+      "options": [
+        "Use a correction fluid (Tippex) to erase the error and write the correct amount over it",
+        "Cross out the error with a single line and have the supervisor initial the change",
+        "Cancel the receipt and complete a new one",
+        "Tear out the original and duplicate and replace them with a manuscript note"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 216 and FR 604 prohibit erasures or the use of correction fluid. If a mistake is made on a receipt, the receipt shall be cancelled and a new one completed."
+    },
+    {
+      "id": 9,
+      "gradeLevel": "GL 7-10",
+      "question": "Under the e-payment policy, an officer on GL 10 is found to have authorized a contract payment using physical cash without an approved exemption. According to FR 3128, this action is classified as:",
+      "options": [
+        "Gross Misconduct",
+        "Minor Inefficiency",
+        "Administrative Error",
+        "Financial Negligence"
+      ],
+      "correctAnswer": "A",
+      "explanation": "FR 3128 states that any officer who makes payment by cash or cheque without relying on an e-payment exemption for his organization shall be deemed to have committed gross misconduct."
+    },
+    {
+      "id": 10,
+      "gradeLevel": "GL 7-10",
+      "question": "A ministry earns revenue in foreign currency from a specialised international training programme. According to FR 213(iii), what is the mandatory requirement for this revenue?",
+      "options": [
+        "It should be kept in a Below-the-Line domiciliary account for overseas tours",
+        "It must be paid to the Central Bank of Nigeria without exemption",
+        "It may be used to pay the estacode of the officers involved in the training",
+        "It should be converted to Naira at the parallel market rate to maximise government earnings"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 213(iii) mandates that Accounting Officers who earn revenue in foreign currency must ensure it is paid to the Central Bank of Nigeria without exemption."
+    },
+    {
+      "id": 11,
+      "gradeLevel": "GL 7-10",
+      "question": "A GL 09 Expenditure Officer is processing a payment voucher. He notices that the voucher was signed by the officer controlling the vote four months ago. Based on FR 611(c), what is the MOST defensible response?",
+      "options": [
+        "Process the payment immediately to avoid an audit query for delayed payment",
+        "Reject the voucher as it is more than three months since it was signed",
+        "Ask the officer to back-date his signature to within the 90-day window",
+        "Refer the voucher to the Internal Auditor for a Life Certificate verification"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 611(c) states that a Sub-Accounting Officer may not make payment if more than three months have passed since the voucher was signed by the officer controlling expenditure."
+    },
+    {
+      "id": 12,
+      "gradeLevel": "GL 7-10",
+      "question": "Your department has an unspent balance in its Staff Training sub-head on December 28th. To prevent the funds from lapsing, a GL 10 officer suggests moving the money into a Below-the-Line deposit account. How does FR 414 view this proposal?",
+      "options": [
+        "It is permissible if the funds are used within the first quarter of the new year",
+        "It is only allowed if the Accountant-General issues a Special Warrant",
+        "It is encouraged to ensure the ministry's budget performance reaches 100%",
+        "Unspent balances shall not be drawn for the purpose of setting them in reserve"
+      ],
+      "correctAnswer": "D",
+      "explanation": "FR 414 explicitly forbids drawing unexpended portions of a sub-head to set them in reserve or carry them to a deposit account to avoid the end-of-year lapse."
+    },
+    {
+      "id": 13,
+      "gradeLevel": "GL 7-10",
+      "question": "A GL 08 officer is preparing a payment voucher for a contract. According to FR 604, which of the following is STRICTLY forbidden on a payment voucher?",
+      "options": [
+        "Typing the amount in Naira and Kobo",
+        "Writing the name of the payee in full",
+        "Using correction fluid (Tippex) to amend the classification code",
+        "Including the reference number of the contract"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 604(b) states that no erasures of any kind or the use of correction fluid shall be allowed on accounting records or vouchers."
+    },
+    {
+      "id": 14,
+      "gradeLevel": "GL 7-10",
+      "question": "The Internal Audit Unit receives a batch of checked and passed vouchers. According to FR 1705, what is the absolute MAXIMUM duration these vouchers can be held in the unit before being forwarded for payment?",
+      "options": [
+        "12 hours",
+        "24 hours",
+        "48 hours",
+        "72 hours"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 1705 mandates that under no circumstance shall a voucher be held in the Internal Audit Unit for more than forty-eight (48) hours."
+    },
+    {
+      "id": 15,
+      "gradeLevel": "GL 7-10",
+      "question": "A Director gives a verbal instruction to a GL 10 Accountant to pay a contractor without a Certificate of No Objection from the BPP. What is the BEST course of action for the Accountant to protect his career under FR 117?",
+      "options": [
+        "Obey the instruction since the Director is his superior officer",
+        "Request that the directive be put in writing before implementation",
+        "Carry out the payment but inform the Internal Auditor verbally",
+        "Refuse the instruction and report the Director to the EFCC immediately"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 117(i) states that any directive to an officer having financial implications shall be in writing. This provides a paper trail and protects the subordinate from personal liability."
+    },
+    {
+      "id": 16,
+      "gradeLevel": "GL 7-10",
+      "question": "An officer on GL 08 is proceeding on a formal transfer from Abuja to Lagos and requires funds to transport his family. According to FR 1406, what is the maximum salary advance he can apply for?",
+      "options": [
+        "One month’s salary",
+        "Two months' salary",
+        "Three months' salary",
+        "Fifty percent of his annual consolidated salary"
+      ],
+      "correctAnswer": "A",
+      "explanation": "FR 1406 allows an officer proceeding on transfer, who must bear the cost of his or his family's transport, to be granted an advance not exceeding one month's salary."
+    },
+    {
+      "id": 17,
+      "gradeLevel": "GL 7-10",
+      "question": "A GL 09 Imprest Holder is managing a Special Imprest for a specific national conference. The conference has ended, but there is still N20,000 left. What is the MOST appropriate action under FR 1011(i)?",
+      "options": [
+        "Keep the balance to pay for the next quarter's office stationeries",
+        "Retire the imprest immediately the reasons for which it was granted cease to exist",
+        "Wait until December 31st to retire the funds along with the Standing Imprest",
+        "Transfer the balance to the Below-the-Line personal advance account of the HOD"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Unlike Standing Imprests, which are retired by December 31st, Special Imprests must be retired immediately the purpose for which they were granted ceases to exist."
+    },
+    {
+      "id": 18,
+      "gradeLevel": "GL 7-10",
+      "question": "A cashier on GL 07 is found to be keeping his personal money in the official departmental safe for safe-keeping. During a monthly check, the supervisor finds an excess of N5,000. According to FR 1119, what happens to this money?",
+      "options": [
+        "It is returned to the cashier with a stern warning",
+        "It is used to pay for departmental petty cash expenses",
+        "It is held in a suspense account until the cashier provides a bank statement",
+        "It is credited to government revenue"
+      ],
+      "correctAnswer": "D",
+      "explanation": "FR 1119 prohibits keeping private money in an official safe. Any private money found in an official safe shall be credited to revenue."
+    },
+    {
+      "id": 19,
+      "gradeLevel": "GL 7-10",
+      "question": "An officer on GL 10 is proceeding on a duty tour to a state where there are no air transport services. According to FR 1411(ii), what is the mileage allowance rate per kilometre?",
+      "options": [
+        "N10.00",
+        "N15.00",
+        "N20.00",
+        "N50.00"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 1411(ii) stipulates that transport allowance shall be paid to all officers when travelling to towns where air services do not exist at the rate of N20.00 per kilometre."
+    },
+    {
+      "id": 20,
+      "gradeLevel": "GL 7-10",
+      "question": "According to FR 233(iv), which official is STRICTLY PROHIBITED from opening incoming mail or maintaining the Paper Money Register to ensure the segregation of duties?",
+      "options": [
+        "The Cashier",
+        "The Internal Auditor",
+        "The Head of Administration",
+        "The Director of Finance"
+      ],
+      "correctAnswer": "A",
+      "explanation": "To prevent fraud and ensure effective checks, FR 233(iv) explicitly forbids the cashier from maintaining the Paper Money Register or opening incoming mail."
+    },
+    {
+      "id": 21,
+      "gradeLevel": "GL 7-10",
+      "question": "A Storekeeper on GL 08 receives a delivery of laboratory reagents. He notices a shortage in the quantity delivered compared to the Waybill. According to FR 2412, what is the FIRST step he must take?",
+      "options": [
+        "Sign the Waybill to avoid delaying the contractor's payment",
+        "Refuse to take the stores on charge and return them immediately",
+        "Enter the actual quantity received in the ledger and report the deficiency immediately",
+        "Wait for the Board of Survey to arrive before documenting the delivery"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Technical procedures for stores require that only the actual quantity received be taken on charge, and any deficiency must be reported immediately to the appropriate authority for investigation."
+    },
+    {
+      "id": 22,
+      "gradeLevel": "GL 7-10",
+      "question": "A GL 09 Procurement Officer is reviewing bids. He discovers two contractors have entered into a secret agreement to fix their prices higher than the market rate. According to FR 3125(i)(a), this is:",
+      "options": [
+        "A standard business negotiation",
+        "A collusive agreement and a punishable offence",
+        "An At-Arms-Length transaction",
+        "A valid strategy for local content development"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 3125(i)(a) identifies entering or attempting to enter into a collusive agreement to inflate prices as a specific offence under the Public Procurement Act."
+    },
+    {
+      "id": 23,
+      "gradeLevel": "GL 7-10",
+      "question": "During a hand-over of a store, a deficiency is discovered. According to FR 2432, who bears the primary responsibility for the missing items?",
+      "options": [
+        "The incoming officer for failing to count properly",
+        "The out-going officer for all deficiencies reported at the time of hand-over",
+        "The Internal Auditor for not conducting a pre-handover audit",
+        "The government, which accepts all losses as fair wear and tear"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 2432 mandates that the out-going officer is responsible for all deficiencies reported at the time of hand-over."
+    },
+    {
+      "id": 24,
+      "gradeLevel": "GL 7-10",
+      "question": "A GL 10 officer is asked to serve on a Board of Survey for unserviceable vehicles. According to FR 2621(iii), which of the following officers is LEGALLY BARRED from membership on this Board?",
+      "options": [
+        "The Storekeeper of the affected unit",
+        "A technical officer from the Ministry of Works",
+        "The Head of Accounts",
+        "A representative of the Auditor-General"
+      ],
+      "correctAnswer": "A",
+      "explanation": "FR 2621(iii) explicitly states that the transport officer, storekeeper(s), or other stores officials of the ministry/extra-ministerial office and other arms of government or Overseas Mission shall not serve on the Board. This is a critical internal control measure."
+    },
+    {
+      "id": 25,
+      "gradeLevel": "GL 7-10",
+      "question": "According to FR 218, if an officer who is neither a Revenue Collector nor a Sub-Accounting Officer comes into possession of public moneys in the course of their official duties, what is the mandatory administrative requirement for handling those funds?",
+      "options": [
+        "The officer should retain the funds until the end of the month to be included in the monthly transcript",
+        "The funds must be utilised to settle any outstanding departmental petty cash claims immediately",
+        "The funds must be lodged without delay with a Sub-Accounting Officer, supported by a paying-in form (Treasury Form 15)",
+        "The funds should be deposited into the officer’s personal bank account for safe custody until the Treasury office opens"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 218 states that if an officer who is not a designated Revenue Collector or Sub-Accounting Officer receives money, they must lodge it without delay with a Sub-Accounting Officer, supported by a paying-in form (Treasury Form 15)."
+    },
+    {
+      "id": 26,
+      "gradeLevel": "GL 7-10",
+      "question": "A Revenue Collector is required to issue an official receipt for all monies collected on behalf of the Government. Which specific Treasury Book must be used for this purpose?",
+      "options": [
+        "Treasury Book 6",
+        "Treasury Book 118R",
+        "Treasury Form 15",
+        "Treasury Book 6A"
+      ],
+      "correctAnswer": "D",
+      "explanation": "According to FR 208(i), Revenue Collectors’ Receipt (Treasury Book 6A) shall be used by all Revenue Collectors, unless specifically printed books or machines are used for a particular purpose."
+    },
+    {
+      "id": 27,
+      "gradeLevel": "GL 7-10",
+      "question": "A middle-level officer (GL 09) is granted a Special Imprest to organise a departmental training session. Once the training is concluded, when is the officer required to retire this imprest?",
+      "options": [
+        "Within 14 days of the event",
+        "At the end of the current quarter",
+        "Immediately the reasons for which it was granted cease to exist",
+        "On or before the 31st of December of that year"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 1011(i) distinguishes between Standing and Special Imprests, stating that Special Imprests must be retired immediately the reasons for which they were granted cease to exist."
+    },
+    {
+      "id": 28,
+      "gradeLevel": "GL 7-10",
+      "question": "A Local Purchase Order (LPO) is reported lost by a supplier before any goods have been delivered to the Ministry. What is the most immediate administrative step the issuing officer should take?",
+      "options": [
+        "Cancel the lost LPO and issue a fresh one",
+        "Instruct the supplier to sign an indemnity certificate",
+        "Apply for a write-off from the Accountant-General",
+        "Recommend the contractor for blacklisting by the BPP"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Under FR 2307(i), if an LPO is lost before delivery, the issuing officer shall cancel the LPO, recover the triplicate copy from the storekeeper, and may then issue a fresh LPO."
+    },
+    {
+      "id": 29,
+      "gradeLevel": "GL 7-10",
+      "question": "To maintain effective internal control and the principle of segregation of duties, FR 233(iv) strictly prohibits a specific officer from performing certain tasks. Who is this officer?",
+      "options": [
+        "The Internal Auditor",
+        "The Cashier",
+        "The Head of Finance",
+        "The Storekeeper"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 233(iv) explicitly states that in no circumstances may the Paper Money Register be maintained, or incoming mail opened, by the cashier."
+    },
+    {
+      "id": 30,
+      "gradeLevel": "GL 7-10",
+      "question": "While collecting revenue, a collector mistakenly enters the wrong amount on an official receipt. According to FR 216, what is the only acceptable method for correcting this error?",
+      "options": [
+        "Erasing the amount with correction fluid and writing the correct sum",
+        "Drawing a red line through the entry and initialling it",
+        "Obtaining an affidavit from the payer to support the change",
+        "Cancelling the incorrect receipt and completing a new one"
+      ],
+      "correctAnswer": "D",
+      "explanation": "FR 216 mandates that whenever an incorrect entry is made on a receipt or licence, the document shall be cancelled and a new one completed."
+    },
+    {
+      "id": 31,
+      "gradeLevel": "GL 7-10",
+      "question": "Unless a specific alternative period is approved by the Accountant-General, how often must a Revenue Collector pay their total collections to a Sub-Accounting Officer?",
+      "options": [
+        "At least once a week",
+        "Every 24 hours",
+        "At the end of every month",
+        "Whenever the collection exceeds N50,000"
+      ],
+      "correctAnswer": "A",
+      "explanation": "FR 209(i) stipulates that payments of revenue collections to a Sub-Accounting Officer shall be made at least once a week."
+    },
+    {
+      "id": 32,
+      "gradeLevel": "GL 7-10",
+      "question": "When making entries into the Tally Cards (Stores Form 14A) to record the movement of stock, which of the following is the prescribed tool for a Storekeeper to use?",
+      "options": [
+        "Lead pencil for easy correction",
+        "Permanent marker for visibility",
+        "Ink or ball-pointed pen",
+        "Computer-printed labels only"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 2120 requires that entries on tally cards shall be made in ink or ball-pointed pen and must be initialled by the Storekeeper."
+    },
+    {
+      "id": 33,
+      "gradeLevel": "GL 7-10",
+      "question": "If Government stores are issued on payment to another government agency or a private individual, what is the mandatory store charge percentage that must be added to the gross cost?",
+      "options": [
+        "5 per cent",
+        "10 per cent",
+        "15 per cent",
+        "2.5 per cent"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 2421(ii) states that the purchaser will be required to pay, in addition to the gross cost, a ten per cent (10%) store charge."
+    },
+    {
+      "id": 34,
+      "gradeLevel": "GL 7-10",
+      "question": "An officer on GL 08 receives an advance of one month's salary to meet an emergency. According to the regulations, what is the maximum number of monthly instalments allowed for its repayment?",
+      "options": [
+        "Six instalments",
+        "Three instalments",
+        "Twelve instalments",
+        "One instalment"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 1409(i) provides that an advance not exceeding one month’s salary shall be repaid in not more than three equal and consecutive monthly instalments."
+    },
+    {
+      "id": 35,
+      "gradeLevel": "GL 7-10",
+      "question": "To ensure that records of Government property are always current, how frequently must Stores Ledgers be posted according to FR 2110?",
+      "options": [
+        "Daily",
+        "Weekly",
+        "Monthly",
+        "Quarterly"
+      ],
+      "correctAnswer": "A",
+      "explanation": "FR 2110 stipulates that the ledgers shall be posted daily and every entry must be supported by a voucher."
+    },
+    {
+      "id": 36,
+      "gradeLevel": "GL 7-10",
+      "question": "A loss of cash or assets valued at N40,000 occurs in a unit due to proven negligence. If the officer responsible is on Grade Level 09, who is personally empowered to authorise a surcharge for the amount involved?",
+      "options": [
+        "The Accountant-General",
+        "The Auditor-General",
+        "The Minister of Finance",
+        "The Accounting Officer"
+      ],
+      "correctAnswer": "D",
+      "explanation": "FR 2502(i) empowers Accounting Officers to personally surcharge officers for losses of N50,000 or below, provided the officer is not above Grade Level 10."
+    },
+    {
+      "id": 37,
+      "gradeLevel": "GL 7-10",
+      "question": "During a formal hand-over process in a Government store, a shortage of items is discovered. According to FR 2432, who is held primarily responsible for any deficiency reported at that specific time?",
+      "options": [
+        "The Storekeeper",
+        "The incoming officer",
+        "The outgoing officer",
+        "The Internal Auditor"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 2432 mandates that the out-going officer shall be responsible for all deficiencies reported at the time of hand-over."
+    },
+    {
+      "id": 38,
+      "gradeLevel": "GL 7-10",
+      "question": "An officer on Grade Level 10 is selected for an official duty tour to the United Kingdom. According to the current rates in FR 1412, what is the daily estacode allowance for this officer?",
+      "options": [
+        "$381",
+        "$425",
+        "$206",
+        "$500"
+      ],
+      "correctAnswer": "A",
+      "explanation": "The estacode table in FR 1412(ii) lists the rate for Officers on GL 07–14 as $381 per diem."
+    },
+    {
+      "id": 39,
+      "gradeLevel": "GL 7-10",
+      "question": "If an officer receives a formal query from the Auditor-General regarding an accounting discrepancy, what is the mandatory timeframe for providing a written response?",
+      "options": [
+        "14 days",
+        "21 days",
+        "7 days",
+        "5 days"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 123(p) requires all public officers to reply to formal queries or other enquiries within twenty-one days."
+    },
+    {
+      "id": 40,
+      "gradeLevel": "GL 7-10",
+      "question": "The use of green ink in recording or checking Government accounting transactions is strictly restricted to which category of officers?",
+      "options": [
+        "Internal Auditors",
+        "Sub-Accounting Officers",
+        "Revenue Collectors",
+        "Officers of the Office of the Auditor-General"
+      ],
+      "correctAnswer": "D",
+      "explanation": "FR 3002 states that the use of green ink or pencils by officers other than those of the Office of the Auditor-General is strictly forbidden."
+    },
+    {
+      "id": 41,
+      "gradeLevel": "GL 7-10",
+      "question": "Once a payment voucher has been signed by the officer controlling expenditure, for how long does it remain valid for payment by a Sub-Accounting Officer?",
+      "options": [
+        "One month",
+        "Six months",
+        "Three months",
+        "One financial year"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 611(c) specifies that a Sub-Accounting Officer may not make payment if more than three months have passed since the voucher was signed by the officer controlling expenditure."
+    },
+    {
+      "id": 42,
+      "gradeLevel": "GL 7-10",
+      "question": "To ensure the security of funds and prevent unnecessary risks over non-working days, what is the regulation regarding the withdrawal of cash for staff salaries?",
+      "options": [
+        "Cash should not be withdrawn on the last day of the week",
+        "Cash must be withdrawn only on the 25th of the month",
+        "Withdrawal is allowed only on the day of actual payment",
+        "No cash withdrawals are allowed without a police escort"
+      ],
+      "correctAnswer": "A",
+      "explanation": "FR 1527(ii) stipulates that cash for salaries should not be withdrawn on the last day of the week to avoid the risk of keeping large amounts of cash over the weekend."
+    },
+    {
+      "id": 43,
+      "gradeLevel": "GL 7-10",
+      "question": "According to the mandatory Government policy established in FR 631, which system must be used for all payments unless a specific exemption is granted?",
+      "options": [
+        "Crossed cheques",
+        "Electronic payments",
+        "Cash payments for low values",
+        "Certified bank drafts"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 631 mandates that commencing 1st January 2009, all payments shall be made through electronic payments."
+    },
+    {
+      "id": 44,
+      "gradeLevel": "GL 7-10",
+      "question": "Under the provisions of FR 1110, what is the status of an officer's responsibility regarding the keys to a Government safe?",
+      "options": [
+        "They are only responsible during official hours",
+        "They are only responsible for the safe's contents",
+        "Responsibility is shared equally with the security guard",
+        "They are personally responsible for the keys and collectively responsible for the contents"
+      ],
+      "correctAnswer": "D",
+      "explanation": "FR 1110 states that officers holding keys are personally responsible for their safe custody and collectively responsible for the contents of the safe."
+    },
+    {
+      "id": 45,
+      "gradeLevel": "GL 7-10",
+      "question": "For financial reporting purposes, revenue is officially classified as an Arrear of Revenue if it remains uncollected:",
+      "options": [
+        "30 days after the service is rendered",
+        "At the end of the month of collection",
+        "Three months after the close of the financial year",
+        "12 months after the close of the financial year"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 225 defines Arrears of Revenue as revenues collectable during a given financial year which remain uncollected three months after the close of that financial year."
+    },
+    {
+      "id": 46,
+      "gradeLevel": "GL 7-10",
+      "question": "If a Government safe key is lost due to the proven negligence of the officer in charge, who is liable to meet the cost of altering the lock and providing new keys?",
+      "options": [
+        "The Ministry's insurance",
+        "The officer responsible",
+        "The Ministry of Finance",
+        "The safe's manufacturer"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 1112 stipulates that the officer responsible for the loss of a key is liable to be called upon to meet the cost of altering the lock and providing new keys if found negligent."
+    },
+    {
+      "id": 47,
+      "gradeLevel": "GL 7-10",
+      "question": "An officer in charge of a store discovers a theft of items. According to FR 2603(a), what is the maximum timeframe for reporting this loss to the Head of Department?",
+      "options": [
+        "Not later than three (3) days",
+        "Within 24 hours",
+        "Not later than seven (7) working days",
+        "At the end of the month"
+      ],
+      "correctAnswer": "A",
+      "explanation": "FR 2603(a) requires that any loss of stores must be reported to the Head of Department or Unit not later than three (3) days."
+    },
+    {
+      "id": 48,
+      "gradeLevel": "GL 7-10",
+      "question": "Your unit mistakenly charges an expenditure for Office Furniture to the sub-head for Stationery. Under the principle of strict classification in FR 417, what is the institutional consequence?",
+      "options": [
+        "The Accountant-General will correct it automatically",
+        "It will be allowed if the total budget is not exceeded",
+        "The officer will be surcharged 10% of the value",
+        "The expenditure shall be disallowed"
+      ],
+      "correctAnswer": "D",
+      "explanation": "FR 417 stipulates that expenditure shall be strictly classified and that expenditure incorrectly charged to a vote shall be disallowed."
+    },
+    {
+      "id": 49,
+      "gradeLevel": "GL 7-10",
+      "question": "What is the primary administrative tool used by a Sub-Accounting Officer to monitor the dates on which Revenue Collectors must present their cash books for examination?",
+      "options": [
+        "The Paper Money Register",
+        "The Revenue Collector’s Chart",
+        "The Monthly Transcript",
+        "The Stock and Distribution Register"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 215 requires a Sub-Accounting Officer to display an up-to-date Revenue Collector’s Chart as seen in Appendix 7."
+    },
+    {
+      "id": 50,
+      "gradeLevel": "GL 7-10",
+      "question": "According to the general classification in FR 2101, the term Stores is defined to include which of the following?",
+      "options": [
+        "All Land and Buildings owned by Government",
+        "Cash held in safes and strong-rooms",
+        "All movable property purchased from public funds",
+        "Intangible assets and intellectual property"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 2101 defines stores as including all movable property purchased from public funds or otherwise acquired by Government."
+    }
+  ],
+  "GL 12-14": [
+    {
+      "id": 1,
+      "gradeLevel": "GL 12-14",
+      "question": "An officer on GL 12 is entrusted with the performance of specific financial duties by a Director. If a loss occurs due to a mistake by this officer, what is the regulatory status of the Director’s responsibility according to FR 125?",
+      "options": [
+        "The Director is relieved of responsibility once the duty is formally delegated in writing",
+        "Responsibility is shared equally (50/50) between the Director and the GL 12 officer",
+        "The Director is not relieved of responsibility by virtue of having delegated the duties to a subordinate",
+        "The Director is only liable if they failed to conduct a \"surprise inspection\" within the preceding 30 days"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 125 states clearly that no officer shall be relieved of his responsibility should he delegate or entrust the performance of duties to a subordinate officer."
+    },
+    {
+      "id": 2,
+      "gradeLevel": "GL 12-14",
+      "question": "Under FR 227 (i), by which specific date must an Accounting Officer submit the annual return of Arrears of Revenue for the period ending 31st December of the previous year?",
+      "options": [
+        "31st January",
+        "31st March",
+        "31st May",
+        "30th June"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 227 (i) mandates that the return for revenue remaining uncollected by 31st March must be submitted to the Accountant-General and Auditor-General not later than 31st May."
+    },
+    {
+      "id": 3,
+      "gradeLevel": "GL 12-14",
+      "question": "Your department is applying for a Virement to move funds between sub-heads. According to FR 316 (ii), what is the absolute deadline for this application to be submitted and approval obtained from the Budget Office?",
+      "options": [
+        "The end of the first quarter",
+        "Not later than the tenth month of the budget year",
+        "On or before the 31st of December",
+        "Within 14 days of the discovery of the shortfall in the destination sub-head"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 316 (ii) stipulates that applications for virement must be submitted and approval obtained not later than the tenth month of the budget year; applications after this point will not be considered."
+    },
+    {
+      "id": 4,
+      "gradeLevel": "GL 12-14",
+      "question": "A Principal Executive Officer (Accounts) is entering a new contract liability into the Vote Book. According to FR 407, what is the mandatory physical action required on the contract document at the time of entry?",
+      "options": [
+        "It must be initialed by the Internal Auditor",
+        "It must be stamped \"ENTERED IN VOTE BOOK\" and initialed by the officer",
+        "It must be cross-referenced with the relevant Treasury Circular",
+        "It must be embossed with the Ministry's official seal"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 407 requires that at the time of entry in the vote book, all vouchers, LPOs, or contracts shall be stamped \"ENTERED IN VOTE BOOK\" and initialed by the officer responsible."
+    },
+    {
+      "id": 5,
+      "gradeLevel": "GL 12-14",
+      "question": "Once a payment voucher has been signed by the officer controlling expenditure, for what maximum duration does it remain valid for payment by a Sub-Accounting Officer under FR 611 (c)?",
+      "options": [
+        "One month",
+        "Three months",
+        "Six months",
+        "One financial year"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 611 (c) states that a Sub-Accounting Officer may not make payment if more than three months have passed since the voucher was signed by the officer controlling expenditure."
+    },
+    {
+      "id": 6,
+      "gradeLevel": "GL 12-14",
+      "question": "According to FR 735, what is the institutional consequence for officers who authorize the placement of government funds in commercial banks that charge unauthorized Commission on Turnover (COT)?",
+      "options": [
+        "Mandatory transfer to a non-accounting schedule",
+        "Liability to a surcharge of the amount of the commission charges involved",
+        "A formal query with 5 days to respond, failing which they face dismissal",
+        "Blacklisting of the officers from participating in the Tenders Board"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 734 prohibits placing funds in banks charging commission, and FR 735 explicitly holds officers incurring such charges liable to surcharge of the amount involved."
+    },
+    {
+      "id": 7,
+      "gradeLevel": "GL 12-14",
+      "question": "A Special Imprest was granted to a GL 14 officer for a specific project. The project is now completed. Under FR 1011 (i), when must this imprest be retired?",
+      "options": [
+        "At the end of the financial year (31st December)",
+        "Within 7 days of the project's completion",
+        "Immediately the reasons for which it was granted cease to exist",
+        "Only when the next quarterly warrant is issued"
+      ],
+      "correctAnswer": "C",
+      "explanation": "While Standing Imprests are retired at year-end, FR 1011 (i) requires Special Imprests to be retired immediately the purpose for which they were granted ceases to exist."
+    },
+    {
+      "id": 8,
+      "gradeLevel": "GL 12-14",
+      "question": "To maintain the principle of segregation of duties, FR 233 (iv) strictly prohibits which official from maintaining the Paper Money Register or opening incoming mail?",
+      "options": [
+        "The Internal Auditor",
+        "The Head of Department",
+        "The Cashier",
+        "The Director of Finance"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 233 (iv) provides a critical internal control measure stating that in no circumstances may the Paper Money Register be maintained, or incoming mail opened, by the cashier."
+    },
+    {
+      "id": 9,
+      "gradeLevel": "GL 12-14",
+      "question": "An officer on GL 14 applies for an advance of one month’s salary to meet a domestic emergency. According to FR 1409 (i), what is the maximum number of monthly installments allowed for repayment?",
+      "options": [
+        "Three installments",
+        "Six installments",
+        "Nine installments",
+        "Twelve installments"
+      ],
+      "correctAnswer": "A",
+      "explanation": "FR 1409 (i) stipulates that an advance not exceeding one month’s salary must be repaid in not more than three equal and consecutive monthly installments."
+    },
+    {
+      "id": 10,
+      "gradeLevel": "GL 12-14",
+      "question": "A middle-management officer (GL 13) is applying for an advance for a correspondence course. Which of the following is NOT a condition for approval under FR 1415?",
+      "options": [
+        "The course must be related to the officer's work",
+        "The study is likely to increase the officer's efficiency",
+        "The advance shall include an element for postage and examination fees",
+        "The amount granted shall be recovered in not more than 24 consecutive installments"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 1415 (i) explicitly states that the advance shall not include an element for postage, stationery, examination, or other fees."
+    },
+    {
+      "id": 11,
+      "gradeLevel": "GL 12-14",
+      "question": "When an officer is transferred from one ministry to another, FR 1514 (i) requires the issuance of a specific document to ensure payroll accountability. What is this document?",
+      "options": [
+        "Personal Emolument Card",
+        "Last Pay Certificate (LPC)",
+        "Clearance Certificate",
+        "Record of Service"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 1514 (i) mandates that a Last Pay Certificate together with a certified true copy of Personal Emolument Records be issued when an officer is transferred."
+    },
+    {
+      "id": 12,
+      "gradeLevel": "GL 12-14",
+      "question": "Under FR 2110, what is the mandatory frequency for posting entries into the Stores Ledgers or cards?",
+      "options": [
+        "Daily",
+        "Weekly",
+        "Monthly",
+        "Only when a Board of Survey is convened"
+      ],
+      "correctAnswer": "A",
+      "explanation": "FR 2110 stipulates that the stores ledgers shall be posted daily and every entry must be supported by a voucher."
+    },
+    {
+      "id": 13,
+      "gradeLevel": "GL 12-14",
+      "question": "In the event of a loss of stores, FR 2603 (a) requires the officer in charge to report the incident to the Head of Department within what maximum timeframe?",
+      "options": [
+        "24 hours",
+        "Not later than three (3) days",
+        "7 working days",
+        "14 days"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 2603 (a) requires that any loss of stores must be reported to the Head of Department or Unit not later than three (3) days."
+    },
+    {
+      "id": 14,
+      "gradeLevel": "GL 12-14",
+      "question": "A GL 12 officer is issued an audit query regarding the shortage of cash in their unit. According to FR 3108, what is the timeframe to answer the query, and what is the sanction for failure?",
+      "options": [
+        "5 days; dismissal and prosecution",
+        "7 days; surcharge for the full amount and transfer to another schedule",
+        "14 days; serious warning and removal from duty schedule",
+        "21 days; recovery of funds and demotion in rank"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 3108 provides that an officer who suffers a shortage or loss of cash has 7 days to answer the query, failing which they shall be surcharged the full amount and transferred to another schedule."
+    },
+    {
+      "id": 15,
+      "gradeLevel": "GL 12-14",
+      "question": "A middle-level officer is queried for failing to retire a Personal Advance or Imprest. Under FR 3124, if the officer fails to respond within 21 days, what is the prescribed action?",
+      "options": [
+        "Forfeiture of annual increment",
+        "Surcharge and recovery of the total amount involved",
+        "Compulsory retirement in the public interest",
+        "Referral to the EFCC for immediate prosecution"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 3124 mandates that a public officer who fails to respond to a query within 21 days for non-retirement of advances or imprests shall be surcharged and the total amount recovered"
+    },
+    {
+      "id": 16,
+      "gradeLevel": "GL 12-14",
+      "question": "A Principal Executive Officer (Accounts) on GL 12 is found to have processed an irregular payment. During the investigation, the officer claims they were only following the verbal instructions of the Director. According to FR 124, what is the legal standing of this officer's responsibility?",
+      "options": [
+        "The officer is absolved of responsibility as they acted under a superior's directive",
+        "Responsibility is transferred to the Internal Auditor who gave the final clearance",
+        "The officer remains personally and pecuniarily responsible for the due performance of their financial duties",
+        "The officer is only liable for 50% of the loss, while the Director covers the balance"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 124 stipulates that all officers are personally and pecuniarily responsible for the due performance of the financial duties of their offices and for any inaccuracies in the accounts rendered by them or under their authority."
+    },
+    {
+      "id": 17,
+      "gradeLevel": "GL 12-14",
+      "question": "As a sectional head on GL 13, you are reviewing a case of missing diagnostic reagents valued at N600,000. Under FR 2505 (ii), in which of the following circumstances is the convening of a formal Board of Enquiry mandatory?",
+      "options": [
+        "If the loss is considered an isolated incident by the Storekeeper",
+        "If the identity of the officer responsible is indisputable",
+        "If the loss took place over a protracted period of time",
+        "If the Accounting Officer determines the loss is immaterial to the unit’s budget"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 2505 (ii) lists conditions under which a Board of Enquiry should be held, including if fraud is probable, if the loss is substantial, or if the loss took place over a period of time."
+    },
+    {
+      "id": 18,
+      "gradeLevel": "GL 12-14",
+      "question": "A Sub-Accounting Officer is tasked with monitoring the activities of various Revenue Collectors. According to FR 215, what specific administrative tool must be displayed in the office to ensure collectors present their books for examination on time?",
+      "options": [
+        "The Paper Money Register (Treasury Book 12)",
+        "The Revenue Collector’s Chart",
+        "The Monthly Transcript of Accounts",
+        "The Stock and Distribution Register (TF 157)"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 215 mandates that a Sub-Accounting Officer shall display an up-to-date Revenue Collector’s Chart listing individual collectors and the dates they are required to present their cash books."
+    },
+    {
+      "id": 19,
+      "gradeLevel": "GL 12-14",
+      "question": "Your department is considering a \"Two-Stage Bidding\" process for a complex laboratory information system. According to FR 2939 (i), what is the PROHIBITED action during the first stage of this tender process?",
+      "options": [
+        "Requesting technical quality characteristics of the software",
+        "Inviting bidders to submit proposals on contractual terms",
+        "Requesting the bidders to state their cost price",
+        "Evaluating the professional competence of the firms"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 2939 (i) states that the first stage of a two-stage tender requires bidders to submit detailed proposals without stating the cost price."
+    },
+    {
+      "id": 20,
+      "gradeLevel": "GL 12-14",
+      "question": "Under FR 3128, a GL 14 officer who authorizes a government payment using a physical cheque or cash without a valid e-payment exemption is liable to be charged with what category of offence?",
+      "options": [
+        "Negligence of duty",
+        "Inefficiency in management",
+        "Gross Misconduct",
+        "Financial embarrassment to the Government"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 3128 explicitly deems any officer who makes payments by cash or cheque without relying on an e-payment exemption to have committed gross misconduct."
+    },
+    {
+      "id": 21,
+      "gradeLevel": "GL 12-14",
+      "question": "A Storekeeper on GL 12 is taking delivery of \"Unallocated Stores.\" According to FR 2104, how should the cost of these stores be initially treated in the ministry's accounts?",
+      "options": [
+        "Charged directly to the project sub-head of the current year",
+        "Held in a \"Below-the-Line\" suspense account until issued",
+        "Debited to an Unallocated Stores sub-head in the Expenditure Estimates",
+        "Recorded as a personal advance against the Head of Department"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 2104 provides that the cost of Unallocated Stores is initially debited to an Unallocated Stores sub-head in the Expenditure Estimates."
+    },
+    {
+      "id": 22,
+      "gradeLevel": "GL 12-14",
+      "question": "An officer on GL 13 applies for and receives an advance of two months’ salary for an emergency. According to FR 1409 (i), what is the maximum number of monthly installments allowed for the repayment of this specific advance?",
+      "options": [
+        "Three installments",
+        "Six installments",
+        "Nine installments",
+        "Twelve installments"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 1409 (i) stipulates that advances of up to one month’s salary are repaid in three installments, while advances of two months’ salary must be repaid in not more than six installments."
+    },
+    {
+      "id": 23,
+      "gradeLevel": "GL 12-14",
+      "question": "A senior officer in the Revenue Unit is issued a query for failing to collect Government Revenue. Under FR 3112 (i), what is the mandatory timeframe for a satisfactory response, and what is the consequence of failure?",
+      "options": [
+        "7 days; surcharge for the full amount",
+        "14 days; removal from the duty schedule",
+        "21 days; surcharge and transfer to another schedule",
+        "48 hours; dismissal and prosecution"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 3112 (i) mandates that an officer who fails to respond to a query for failure to collect revenue within 21 days shall be surcharged and transferred to another schedule."
+    },
+    {
+      "id": 24,
+      "gradeLevel": "GL 12-14",
+      "question": "An Accounting Officer intends to write off an unserviceable Motor Vehicle at a field station. According to the limits set in FR 2609 (a), what is the maximum original cost of the vehicle that the Accounting Officer can personally authorize for write-off in a financial year?",
+      "options": [
+        "N100,000.00",
+        "N250,000.00",
+        "N500,000.00",
+        "N1,000,000.00"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 2609 (a) empowers an Accounting Officer to personally authorize the write-off of unserviceable plants, motor vehicles, and equipment if the original cost does not exceed N500,000.00."
+    },
+    {
+      "id": 25,
+      "gradeLevel": "GL 12-14",
+      "question": "You are the primary holder of the keys to a departmental strong-room. Your colleague, who holds the second key, is on leave. According to FR 1110, what is the nature of your responsibility?",
+      "options": [
+        "You are only responsible for the content you personally placed in the safe",
+        "You are personally responsible for the safe custody of your key and collectively responsible for the contents",
+        "Responsibility shifts entirely to the security guards after 4:00 PM",
+        "You are relieved of collective responsibility if you can prove the other key-holder was negligent"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 1110 states that officers holding keys are personally responsible for their safe custody and collectively responsible for the contents of the strong-room or safe."
+    },
+    {
+      "id": 26,
+      "gradeLevel": "GL 12-14",
+      "question": "Under the provisions of FR 227 (i), MDAs are required to report revenue remaining uncollected. If there is no outstanding revenue at the end of the reporting period, what is the mandatory requirement?",
+      "options": [
+        "No return needs to be submitted",
+        "A verbal confirmation to the Internal Auditor is sufficient",
+        "A NIL return should be rendered",
+        "A letter of explanation must be sent to the Public Accounts Committee"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 227 (i) explicitly states that in cases where there is no outstanding revenue, a NIL return should be rendered."
+    },
+    {
+      "id": 27,
+      "gradeLevel": "GL 12-14",
+      "question": "A GL 12 officer is recording an expenditure in the Vote Book. According to FR 407, what is the mandatory action required to ensure the voucher cannot be reused or misapplied?",
+      "options": [
+        "It must be signed in green ink",
+        "It must be stamped \"ENTERED IN VOTE BOOK\" and initialed",
+        "It must be attached to the original Letter of Allocation",
+        "it must be recorded in the Paper Money Register"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 407 requires that at the time of entry in the vote book, all vouchers or contracts shall be stamped \"ENTERED IN VOTE BOOK\" and initialed by the officer responsible."
+    },
+    {
+      "id": 28,
+      "gradeLevel": "GL 12-14",
+      "question": "A department discovers it has N5 million unspent in its \"Overhead\" vote with three days left in the financial year. To avoid the funds \"lapsing,\" the Head of Finance proposes moving the money to a \"Below-the-Line\" deposit account. How does FR 414 view this proposal?",
+      "options": [
+        "It is permissible if the Accountant-General gives specific verbal approval",
+        "It is encouraged as a way to meet impending payments in the new year",
+        "It is strictly prohibited; unexpended portions shall not be drawn to be set in reserve or carried to deposit accounts",
+        "It is only allowed if the funds are transferred to the \"Personal Advances\" fund"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 414 states that under no circumstances shall the unexpended portion of any sub-head be drawn for the purpose of setting it in reserve or carried to a deposit/suspense account."
+    },
+    {
+      "id": 29,
+      "gradeLevel": "GL 12-14",
+      "question": "Your ministry is applying for Self-Accounting Status. According to FR 1602 (ii), which of the following is a mandatory \"condition precedent\" that must be fulfilled before the Accountant-General grants approval?",
+      "options": [
+        "A direct link to the NIGCOMSAT satellite portal",
+        "The existence of a fully constituted Internal Audit Unit",
+        "A minimum of 50% of staff must be on Grade Level 12 and above",
+        "The Ministry must have a dedicated commercial bank account for COT charges"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 1602 (ii)(a) lists the requirement for a fully constituted Internal Audit Unit as one of the conditions for granting self-accounting status."
+    },
+    {
+      "id": 30,
+      "gradeLevel": "GL 12-14",
+      "question": "During a reconciliation exercise, it is discovered that an expenditure for \"Office Stationery\" was incorrectly charged to the vote for \"Staff Travel.\" According to FR 417, what is the mandatory consequence for this transaction?",
+      "options": [
+        "The amount will be automatically corrected by a Journal Entry",
+        "The expenditure shall be disallowed",
+        "The officer controlling the vote will be surcharged 10%",
+        "The error is ignored if the total departmental budget was not exceeded"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 417 stipulates that expenditure shall be strictly classified and that expenditure incorrectly charged to a vote shall be disallowed"
+    },
+    {
+      "id": 31,
+      "gradeLevel": "GL 12-14",
+      "question": "According to the retention policy for accounting records established in FR 1132 (i), which of the following documents is classified for PERMANENT retention?",
+      "options": [
+        "Original Receipt Vouchers",
+        "Local Purchase Orders (LPOs)",
+        "Principal and Subsidiary Ledgers",
+        "Completed Store Requisition Forms"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 1132 (i)(a) lists Principal and Subsidiary Ledgers and Personal Emolument Records (index sheets) as records that must be preserved and retained permanently."
+    },
+    {
+      "id": 32,
+      "gradeLevel": "GL 12-14",
+      "question": "Under FR 731, what is the mandatory administrative sanction for an officer who accepts a cheque that is subsequently dishonoured, if it is proven that the acceptance criteria in FR 719 were negligently disregarded?",
+      "options": [
+        "Surcharge for the full amount of the cheque",
+        "Written warning and removal from the revenue collection schedule",
+        "Referral to the Economic and Financial Crimes Commission (EFCC)",
+        "Recovery of 50% of the amount from the officer's next three months' salary"
+      ],
+      "correctAnswer": "A",
+      "explanation": "FR 731 stipulates that an officer accepting a cheque which is subsequently dishonoured shall be surcharged for the full amount if the acceptance procedures were negligently disregarded."
+    },
+    {
+      "id": 33,
+      "gradeLevel": "GL 12-14",
+      "question": "A deceased officer has an outstanding balance on a salary advance but is not entitled to any terminal gratuity. According to FR 1417, how should the Government treat this debt?",
+      "options": [
+        "The balance must be recovered from the officer’s estate through legal action",
+        "The next-of-kin must be called upon to liquidate the balance in three installments",
+        "The balance should be deducted from the officer’s accumulated life insurance benefits",
+        "The Government accepts liability for the balance as it is treated as irrecoverable"
+      ],
+      "correctAnswer": "D",
+      "explanation": "FR 1417 states that the outstanding balance of a salary advance for a deceased officer not entitled to a gratuity is not recoverable, and the Government accepts liability for the irrecoverable balance."
+    },
+    {
+      "id": 34,
+      "gradeLevel": "GL 12-14",
+      "question": "An officer is found to have knowingly authorized or processed payments for \"Ghost Workers.\" Under the codification of sanctions in FR 3110, which organization must this irregularity be reported to for prosecution?",
+      "options": [
+        "The Federal Civil Service Commission (FCSC)",
+        "The Economic and Financial Crimes Commission (EFCC)",
+        "The Office of the Head of the Civil Service of the Federation (OHCSF)",
+        "The Public Accounts Committee (PAC)"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 3110 mandates that an officer involved in ghost worker payments shall be charged with gross misconduct, removed from the schedule, and reported to the EFCC for prosecution."
+    },
+    {
+      "id": 35,
+      "gradeLevel": "GL 12-14",
+      "question": "A Local Purchase Order (LPO) is reported lost after the goods have been delivered and taken on charge. According to FR 2307 (iii), what is the mandatory requirement before the supplier can receive payment?",
+      "options": [
+        "The supplier must produce a fresh LPO with a current date",
+        "A police report and a sworn affidavit must be attached to the voucher",
+        "The loss must be gazetted and the supplier must sign an indemnity certificate",
+        "The Accounting Officer must issue a personal letter of guarantee to the Treasury"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 2307 (iii) states that if an LPO is lost after delivery, the loss must be gazetted and the supplier may obtain payment after signing an indemnity certificate."
+    },
+    {
+      "id": 36,
+      "gradeLevel": "GL 12-14",
+      "question": "FR 1705 establishes a specific timeframe for the processing of \"checked and passed\" payment vouchers within the Internal Audit Unit. What is the maximum duration a voucher can be held in this Unit?",
+      "options": [
+        "Forty-eight (48) hours",
+        "Twenty-four (24) hours",
+        "Seventy-two (72) hours",
+        "Five (5) working days"
+      ],
+      "correctAnswer": "A",
+      "explanation": "FR 1705 stipulates that under no circumstance shall a voucher be held in the Internal Audit Unit for more than forty-eight hours."
+    },
+    {
+      "id": 37,
+      "gradeLevel": "GL 12-14",
+      "question": "If a Government safe key is lost due to the proven negligence of the officer in charge, who is responsible for the financial cost of altering the lock and providing new keys under FR 1112?",
+      "options": [
+        "The Ministry's general overhead vote",
+        "The Office of the Accountant-General",
+        "The Ministry of Finance (Contingencies Fund)",
+        "The negligent officer who was in charge of the key"
+      ],
+      "correctAnswer": "D",
+      "explanation": "FR 1112 provides that the officer responsible for the loss of a key is liable to be called upon to meet the cost of altering the lock and providing new keys."
+    },
+    {
+      "id": 38,
+      "gradeLevel": "GL 12-14",
+      "question": "To mitigate the security risks associated with holding large sums of money over non-working periods, FR 1527 (ii) prohibits the withdrawal of cash for salaries on a specific day. Which day is it?",
+      "options": [
+        "The first working day of the month",
+        "The last day of the week",
+        "Any day following a public holiday",
+        "The 25th day of the month"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 1527 (ii) states that cash for salaries should not be withdrawn on the last day of the week to avoid the risk of keeping large amounts of cash over the weekend."
+    },
+    {
+      "id": 39,
+      "gradeLevel": "GL 12-14",
+      "question": "Under FR 2515, the power to write-off losses of Federal funds is a prerogative of the Minister of Finance. What is the maximum value of a loss for which this power is delegated to the Accountant-General?",
+      "options": [
+        "N50,000.00",
+        "N100,000.00",
+        "N200,000.00",
+        "N500,000.00"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 2515 specifies that the power to write-off losses of Federal Government funds up to the value of N200,000 is delegated to the Accountant-General."
+    },
+    {
+      "id": 40,
+      "gradeLevel": "GL 12-14",
+      "question": "According to FR 2933 (i), what is the maximum percentage of a contract price that a procuring entity is permitted to grant as a mobilization fee?",
+      "options": [
+        "15 per cent",
+        "10 per cent",
+        "20 per cent",
+        "25 per cent"
+      ],
+      "correctAnswer": "A",
+      "explanation": "FR 2933 (i) stipulates that a mobilization fee shall not exceed 15% of the contract price, subject to regulations by the Bureau."
+    },
+    {
+      "id": 41,
+      "gradeLevel": "GL 12-14",
+      "question": "The Head of Finance and Accounts is queried for failing to post Ledger Accounts up to date. If his explanation is unsatisfactory but no financial losses have yet been established, what is the prescribed sanction under FR 3119?",
+      "options": [
+        "Forfeiture of seniority by one year",
+        "Surcharge of one month's basic salary",
+        "Mandatory transfer to a non-self-accounting unit",
+        "Serious warning and a charge for gross misconduct"
+      ],
+      "correctAnswer": "D",
+      "explanation": "FR 3119 states that where no losses are involved in the failure to post ledgers, the officer shall be seriously warned and charged for gross misconduct under the Public Service Rules."
+    },
+    {
+      "id": 42,
+      "gradeLevel": "GL 12-14",
+      "question": "FR 2120 provides specific instructions for the maintenance of Tally Cards (Stores Form 14A) to ensure permanent and clear records. What is the required tool for making entries on these cards?",
+      "options": [
+        "Permanent black marker",
+        "Ink or ball-pointed pen",
+        "HB pencil for initial entries",
+        "Red ink for all receipt entries"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 2120 mandates that entries on tally cards shall be made in ink or ball-pointed pen and must be initialled by the Storekeeper."
+    },
+    {
+      "id": 43,
+      "gradeLevel": "GL 12-14",
+      "question": "Under the accounting procedures for Unallocated Stores in FR 2227, what is the standard method used for valuing articles when they are taken on charge?",
+      "options": [
+        "Market Value method",
+        "Last Known Price method",
+        "Fixed Price (Catalogue Price) method",
+        "Weighted Average Cost method"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 2227 stipulates that unallocated stores are taken on charge using a fixed or catalogue price, which remains until a cost variation requires a revision."
+    },
+    {
+      "id": 44,
+      "gradeLevel": "GL 12-14",
+      "question": "An Accounting Officer is queried for spending public money without due regard to the principle of \"economy\" as defined in FR 415. If the response to the query is unsatisfactory, what is the mandatory sanction under FR 3115?",
+      "options": [
+        "Removal from the schedule and discipline under the Public Service Rules",
+        "Surcharge of 10% of the Ministry's quarterly overhead allocation",
+        "Mandatory reversion to the next lower grade level",
+        "Reporting of the officer to the Public Accounts Committee"
+      ],
+      "correctAnswer": "A",
+      "explanation": "FR 3115 prescribes that an Accounting Officer who fails to reply satisfactorily to such a query shall be removed from the schedule and disciplined in accordance with the Public Service Rules."
+    },
+    {
+      "id": 45,
+      "gradeLevel": "GL 12-14",
+      "question": "In every instance of a hand-over between stores officers, FR 2433 requires a specific level of verification for items categorized as \"Valuable and Attractive.\" What is the check requirement?",
+      "options": [
+        "A 50 per cent random sample check",
+        "A hundred per cent check",
+        "A 25 per cent check verified by the Internal Auditor",
+        "A check of all items received within the last 12 months"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 2433 requires that in every case of hand-over, items in the \"Valuable and Attractive Stores Register\" shall be subject to a hundred per cent check"
+    },
+    {
+      "id": 46,
+      "gradeLevel": "GL 12-14",
+      "question": "Under the requirements of Public Accountability, which official is specifically mandated by FR 112 (e) to ensure their personal appearance before the Public Accounts Committee to respond to audit queries for their establishment?,",
+      "options": [
+        "The Director of Finance and Accounts",
+        "The Internal Auditor of the Ministry",
+        "The Accounting Officer",
+        "The Head of the Internal Checking Section"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 112 (e) charges the Accounting Officer with the duty to ensure personal appearance before the Public Accounts Committee to answer audit queries for their Ministry or Agency."
+    },
+    {
+      "id": 47,
+      "gradeLevel": "GL 12-14",
+      "question": "According to FR 236, revenue collected through Internally Generated Revenue (IGR) by MDAs must be transferred to the Consolidated Revenue Fund (CRF) by what specific deadline?",
+      "options": [
+        "Within 24 hours of collection",
+        "On or before the 15th of the month following the month of collection",
+        "At the end of every financial quarter",
+        "Strictly within 7 days of the issuance of the monthly transcript"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 236 requires that revenue paid into the Revenue Accounts for IGR shall be transferred to the CRF on or before the 15th of the month following the month of collection."
+    },
+    {
+      "id": 48,
+      "gradeLevel": "GL 12-14",
+      "question": "An officer is queried for the \"Splitting of Contracts\" to circumvent tenders procedures. Under the codification of sanctions in FR 3116, if the officer fails to give a satisfactory explanation within 21 days, what is the prescribed administrative action?",
+      "options": [
+        "Recovery of 50% of the total contract value",
+        "Mandatory dismissal and immediate prosecution by the EFCC",
+        "Sanctions under the Public Service Rules",
+        "Forfeiture of two months' consolidated salary and transfer"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 3116 provides that any public officer involved in contract splitting who fails to offer a satisfactory explanation to a query within 21 days shall be sanctioned under the Public Service Rules."
+    },
+    {
+      "id": 49,
+      "gradeLevel": "GL 12-14",
+      "question": "Based on FR 413 (ii)(a), what is the status of capital expenditure funds conveyed by warrants that have not been \"cash-backed\" from the CRF to the Central Capital Account (CCA) at the end of the financial year?",
+      "options": [
+        "They remain valid for 90 days into the new financial year",
+        "They are automatically moved to a \"Below-the-Line\" suspense account",
+        "They automatically lapse",
+        "They are treated as an \"outstanding commitment\" and re-voted"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 413 (ii)(a) stipulates that in the case of capital expenditure, any amount which has not been cash-backed into the Central Capital Account (CCA) automatically lapses at the end of the financial year."
+    },
+    {
+      "id": 50,
+      "gradeLevel": "GL 12-14",
+      "question": "To ensure the security of sensitive payroll data and prevent unauthorized access, FR 1130 and FR 1520 mandate that manual Personal Emolument Record Cards must be stored in what manner when not in use?,",
+      "options": [
+        "They must be kept on open shelves in the payroll office for audit access",
+        "They must be held in the personal custody of the individual staff members",
+        "They must be locked in a fire-resistant cabinet, safe, or strong-room",
+        "They must be stored in the ministry's general registry archive"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 1520 requires that manual personal emolument record cards be kept under strict security and locked in a fire-resistant cabinet, safe or strong-room when not in use."
+    }
+  ],
+  "GL 15-16": [
+    {
+      "id": 1,
+      "gradeLevel": "GL 15-16",
+      "question": "A retired Permanent Secretary is informed by the Auditor-General that a major financial irregularity occurred during his tenure three years ago. The retired officer claims he is no longer liable as he has formally handed over. According to FR 111 (c), what is the legal position?",
+      "options": [
+        "Liability is transferred to the current Accounting Officer upon signing the handing-over notes",
+        "Accountability is extinguished after two years of retirement",
+        "The officer’s accountability does not cease by virtue of leaving office and he may be called upon at any time to account for his tenure",
+        "Personal liability is limited to the value of the officer's terminal gratuity"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 111 (c) explicitly states that an Accounting Officer’s accountability does not cease by virtue of his leaving office, and he remains responsible for accounting for his tenure at any time."
+    },
+    {
+      "id": 2,
+      "gradeLevel": "GL 15-16",
+      "question": "During a bid evaluation for a major infrastructure project, a bidder fails to initial three pages of their supporting technical documents. The Evaluation Committee moves to disqualify them immediately. According to the Procurement Procedure Manual, how should this be handled?",
+      "options": [
+        "Disqualification is mandatory to ensure fairness to other bidders",
+        "The Committee should exercise reasonable judgment and not reject bids on trivial procedural grounds; this can be rectified through clarification",
+        "The bidder must be reported to the BPP for non-compliance",
+        "The bid must be returned unopened to the bidder"
+      ],
+      "correctAnswer": "B",
+      "explanation": "The Manual states that the Procuring Entity should avoid rejecting bids on trivial procedural grounds. For example, failing to initial pages of supporting information can be rectified through clarification without prejudice to other bidders."
+    },
+    {
+      "id": 3,
+      "gradeLevel": "GL 15-16",
+      "question": "What is the primary distinction between a \"Surcharge\" and a \"Disciplinary Action\" according to the Explanatory Note in FR 2503?",
+      "options": [
+        "A surcharge is only made after disciplinary proceedings are concluded",
+        "A surcharge is not a disciplinary measure and can be made at any time regardless of whether disciplinary proceedings are taken",
+        "Disciplinary action is for fraud, while surcharge is for simple errors",
+        "Surcharges are only applicable to officers below Grade Level 10"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 2503 explains that a surcharge is not a disciplinary measure and can be justified whenever there is a degree of culpability, even if that culpability would not support a formal disciplinary charge."
+    },
+    {
+      "id": 4,
+      "gradeLevel": "GL 15-16",
+      "question": "Under the Public Procurement Act Section 52, in which specific circumstance is the Quality Based Selection (QBS) method most appropriate for selecting a consultant?",
+      "options": [
+        "When the cost of the assignment is the most important factor",
+        "For routine assignments with standard technologies",
+        "For complex or highly specialized assignments where it is difficult to define a precise TOR or the required input from consultants",
+        "When the Procuring Entity wants to ensure the lowest possible price"
+      ],
+      "correctAnswer": "C",
+      "explanation": "QBS is applied only to assignments where the degree of technical quality is of paramount importance, such as complex assignments with difficult-to-define Terms of Reference (TOR)."
+    },
+    {
+      "id": 5,
+      "gradeLevel": "GL 15-16",
+      "question": "An Accounting Officer is issued a formal query regarding the inflation of a contract for office equipment. According to FR 3102 (i), what is the mandatory response timeframe?",
+      "options": [
+        "48 hours",
+        "5 days",
+        "14 days",
+        "21 days"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Under the codification of offences, any public officer alleged to be involved in the inflation of a contract shall be allowed 5 days to respond to the audit query."
+    },
+    {
+      "id": 6,
+      "gradeLevel": "GL 15-16",
+      "question": "According to the Fiscal Responsibility Act 2007, which of the following is classified as a \"Debt\" for the purpose of government borrowing?",
+      "options": [
+        "Only direct loans from commercial banks",
+        "Revenue expected but not yet collected from VAT",
+        "Salaries owed to public servants",
+        "Letters of credit, guarantees, and trade or banker's acceptances"
+      ],
+      "correctAnswer": "D",
+      "explanation": "The Act defines debt broadly to include deferred payments for property, letters of credit, guarantees, and trade/banker’s acceptances."
+    },
+    {
+      "id": 7,
+      "gradeLevel": "GL 15-16",
+      "question": "In the event of a loss of stores, FR 2603 (a) requires the officer in charge to report the incident to the Head of Department within what maximum timeframe?",
+      "options": [
+        "24 hours",
+        "48 hours",
+        "Not later than three (3) days",
+        "Within seven (7) working days"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Any loss of stores must be reported to the Head of Department or Unit not later than three days."
+    },
+    {
+      "id": 8,
+      "gradeLevel": "GL 15-16",
+      "question": "Under FR 2939 (i), which of the following actions is strictly PROHIBITED during the first stage of a two-stage tendering process?",
+      "options": [
+        "Requesting bidders to state their cost price",
+        "Evaluating the professional competence of contractors",
+        "Requesting technical quality characteristics",
+        "Discussing contractual terms and conditions"
+      ],
+      "correctAnswer": "A",
+      "explanation": "During the first stage of two-stage tendering, suppliers are called to submit initial tenders containing proposals without a tender price."
+    },
+    {
+      "id": 9,
+      "gradeLevel": "GL 15-16",
+      "question": "What is the legal regulatory basis for the Treasury Single Account (TSA) system, as it relates to the prevention of fraud in FR 713?",
+      "options": [
+        "It mandates that all accounts must be audited every six months",
+        "It strictly prohibits paying public money into a private bank account or personal money into a government account",
+        "It requires all MDA accounts to be held in commercial banks with COT exemptions",
+        "It mandates the use of certified bank drafts for all transactions"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 713 is the foundation for TSA-style controls, stating that paying public money into a private account is deemed to show \"fraudulent intention\"."
+    },
+    {
+      "id": 10,
+      "gradeLevel": "GL 15-16",
+      "question": "A Board of Enquiry into a loss of funds must be convened under which of the following conditions, according to FR 2505 (ii)?",
+      "options": [
+        "Only if the officer responsible admits guilt in writing",
+        "If the loss is less than N10,000 and fraud is not suspected",
+        "If fraud is probable or if several officers are involved",
+        "Only if requested by the Public Accounts Committee"
+      ],
+      "correctAnswer": "C",
+      "explanation": "A Board of Enquiry is mandatory if fraud is probable, if the loss is substantial, if several officers are involved, if responsibility is not clearly defined, or if the loss occurred over time."
+    },
+    {
+      "id": 11,
+      "gradeLevel": "GL 15-16",
+      "question": "When an officer is transferred between ministries, which document must be issued under confidential cover to ensure payroll accountability per FR 1514 (i)?",
+      "options": [
+        "Record of Service",
+        "Last Pay Certificate (LPC) and a certified true copy of Personal Emolument Records",
+        "Clearance Certificate from the previous Internal Auditor",
+        "Original Letter of First Appointment"
+      ],
+      "correctAnswer": "B",
+      "explanation": "To maintain the integrity of the payroll (pre-IPPIS logic), an LPC and certified Personal Emolument Records are required for all transfers."
+    },
+    {
+      "id": 12,
+      "gradeLevel": "GL 15-16",
+      "question": "According to the Fiscal Responsibility Act 2007, what is the primary purpose of the Medium-Term Expenditure Framework (MTEF)?",
+      "options": [
+        "To provide a three-year rolling plan for macro-economic projections and fiscal strategy",
+        "To provide a 10-year development plan for the police force",
+        "To authorize the Accountant-General to write off losses over N200,000",
+        "To set the daily estacode rates for overseas duty tours"
+      ],
+      "correctAnswer": "A",
+      "explanation": "The MTEF is a 3-year plan required by the FRA to ensure long-term fiscal stability and strategic budgeting."
+    },
+    {
+      "id": 13,
+      "gradeLevel": "GL 15-16",
+      "question": "In bid evaluation, what constitutes a \"Major Deviation\" that leads to the automatic rejection of a bid under FR 2930?",
+      "options": [
+        "Use of codes in the technical description",
+        "Difference in standards or materials offered",
+        "Unacceptable sub-contracting or unacceptable alternative design",
+        "Minor arithmetical errors in the price schedule"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Major deviations include unacceptable sub-contracting, unacceptable time schedules (if time is of the essence), unacceptable alternative designs, and unacceptable price adjustments."
+    },
+    {
+      "id": 14,
+      "gradeLevel": "GL 15-16",
+      "question": "An Accounting Officer intends to write off an unserviceable Motor Vehicle. According to the limits set in FR 2609 (a), what is the maximum original cost of the vehicle that they can personally authorize for write-off?",
+      "options": [
+        "N100,000.00",
+        "N250,000.00",
+        "N500,000.00",
+        "N1,000,000.00"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 2609 (a) delegates the power to write off plants, motor vehicles, and equipment to the Accounting Officer up to an original cost of N500,000.00."
+    },
+    {
+      "id": 15,
+      "gradeLevel": "GL 15-16",
+      "question": "Under the codification of sanctions in FR 3106, what is the penalty for a public officer who makes an irregular payment and fails to offer a satisfactory explanation within 21 days?",
+      "options": [
+        "Mandatory transfer to an overseas mission",
+        "Recovery of the amount involved and removal of the officer from the schedule",
+        "50% surcharge and a serious warning",
+        "Dismissal and reporting to the EFCC for immediate prosecution"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 3106 stipulates that for irregular payments without satisfactory explanation, the amount is recovered and the officer is removed from the duty schedule."
+    },
+    {
+      "id": 16,
+      "gradeLevel": "GL 15-16",
+      "question": "According to the Procurement Procedure Manual, which evaluation factor is given the highest indicative weight (30 to 60 points) in the selection of Consultant Services?",
+      "options": [
+        "Key personnel",
+        "Response to the TOR and Methodology",
+        "Specific relevant experience",
+        "Training of nationals"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Table 1 in the Manual assigns the highest point range (30-60 points) to Key personnel, as they determine the quality of performance."
+    },
+    {
+      "id": 17,
+      "gradeLevel": "GL 15-16",
+      "question": "How are \"Arrears of Revenue\" specifically defined for reporting purposes in FR 225?",
+      "options": [
+        "Revenue uncollected after 30 days of the invoice date",
+        "Revenue collectable in a financial year which remains uncollected three months after the close of that year",
+        "Revenue that has been formally waived by the Minister of Finance",
+        "Monies uncollected due to the death of a Revenue Collector"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Revenue is classified as \"Arrears\" if it remains uncollected three months after the close of the financial year in which it was due."
+    },
+    {
+      "id": 18,
+      "gradeLevel": "GL 15-16",
+      "question": "According to FR 1014 (ii), what is the maximum frequency allowed for the replenishment of a standing imprest?",
+      "options": [
+        "Once or twice in a quarter",
+        "Once every month",
+        "Every 14 days, provided 75% is spent",
+        "Only upon 100% retirement at year-end"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Standing imprests should generally be reimbursed once in a quarter, or no more than twice if need arises."
+    },
+    {
+      "id": 19,
+      "gradeLevel": "GL 15-16",
+      "question": "A Storekeeper is found to have a shortage in their store and fails to answer an audit query within 14 days. Under FR 3107, what is the mandatory sanction?",
+      "options": [
+        "Dismissal from service",
+        "Serious warning and a charge for gross misconduct",
+        "Surcharge of 50% of the cost and transfer",
+        "Surcharge of the total cost of the loss and removal from the schedule"
+      ],
+      "correctAnswer": "D",
+      "explanation": "FR 3107 mandates that failure to answer a query on store shortages within 14 days results in a surcharge of the total cost and removal from the schedule."
+    },
+    {
+      "id": 20,
+      "gradeLevel": "GL 15-16",
+      "question": "Which of the following accounting records must be retained PERMANENTLY according to the policy in FR 1132 (i)?",
+      "options": [
+        "Receipt Books and License Books",
+        "Original Payment Vouchers",
+        "Principal and Subsidiary Ledgers",
+        "Local Purchase Orders"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 1132 (i) lists Principal and Subsidiary Ledgers and Personal Emolument Records (index sheets) as documents for permanent preservation."
+    },
+    {
+      "id": 21,
+      "gradeLevel": "GL 15-16",
+      "question": "Under FR 3128, an officer who authorizes a government payment using physical cash or a cheque without a valid e-payment exemption is liable to be charged with:",
+      "options": [
+        "Gross Misconduct",
+        "Inefficiency",
+        "Negligence",
+        "Financial embarrassment"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Non-compliance with the mandatory e-payment policy (since 2009) is codified as Gross Misconduct."
+    },
+    {
+      "id": 22,
+      "gradeLevel": "GL 15-16",
+      "question": "A Sub-Accounting Officer is tasked with monitoring Revenue Collectors. According to FR 215, what administrative tool is used for this purpose?",
+      "options": [
+        "The Paper Money Register",
+        "The Revenue Collector’s Chart",
+        "The Monthly Transcript",
+        "The Stock and Distribution Register"
+      ],
+      "correctAnswer": "B",
+      "explanation": "A Revenue Collector’s Chart (Appendix 7) must be displayed to show the dates collectors are required to present their cash books for examination."
+    },
+    {
+      "id": 23,
+      "gradeLevel": "GL 15-16",
+      "question": "During a hand-over between two stores officers, a deficiency is reported. According to FR 2432, who bears the primary responsibility?",
+      "options": [
+        "The incoming officer for any item they failed to personally verify",
+        "The out-going officer for all deficiencies reported at the time of hand-over",
+        "The Internal Auditor who supervised the process",
+        "Responsibility is shared 50/50 between the two officers"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 2432 stipulates that the out-going officer is responsible for all deficiencies reported during the hand-over."
+    },
+    {
+      "id": 24,
+      "gradeLevel": "GL 15-16",
+      "question": "What is the mandatory timeframe for any public officer to reply to a formal query or enquiry from the Auditor-General according to FR 123 (p)?",
+      "options": [
+        "48 hours",
+        "7 days",
+        "14 days",
+        "21 days"
+      ],
+      "correctAnswer": "D",
+      "explanation": "FR 123 (p) requires all public officers to reply to formal enquiries within twenty-one days."
+    },
+    {
+      "id": 25,
+      "gradeLevel": "GL 15-16",
+      "question": "Under the Public Procurement Act offences (FR 3125), which of the following is classified as a punishable irregularity?",
+      "options": [
+        "Entering or attempting to enter into a collusive agreement to inflate quoted prices",
+        "Failing to invite exactly five bidders for a tender",
+        "Recommending a contractor who has previously worked for the Ministry",
+        "Debriefing a bid loser at their request"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Collusive agreements to inflate prices are specifically listed as punishable offences under procurement regulations"
+    },
+    {
+      "id": 26,
+      "gradeLevel": "GL 15-16",
+      "question": "According to BPP Manual Section 30.1, which official is statutorily designated to serve as the Secretary of the Procurement Planning Committee (PPC) for each financial year?",
+      "options": [
+        "The Director of Finance and Accounts",
+        "A representative of the procurement function of the procuring entity",
+        "The Head of the Legal Unit",
+        "The Accounting Officer’s personal assistant"
+      ],
+      "correctAnswer": "B",
+      "explanation": "BPP Manual 30.1 lists the composition of the PPC, specifying that a representative of the procurement function shall serve as the secretary."
+    },
+    {
+      "id": 27,
+      "gradeLevel": "GL 15-16",
+      "question": "Under FR 2609 (a), what is the maximum original cost of a Building that an Accounting Officer is personally empowered to write off in a single financial year?",
+      "options": [
+        "N500,000.00",
+        "N2,000,000.00",
+        "N1,000,000.00",
+        "N250,000.00"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 2609 (a) provides a table of write-off limits, delegating power to the Accounting Officer for unserviceable buildings up to an original cost of N1,000,000.00."
+    },
+    {
+      "id": 28,
+      "gradeLevel": "GL 15-16",
+      "question": "During the examination of bids, BPP Manual Section 46.3 and FR 2930 strictly prohibit certain actions to maintain the integrity of the process. Which of the following is PROHIBITED?",
+      "options": [
+        "Correcting purely arithmetical errors discovered in the price schedule",
+        "Asking a bidder for written clarification of a minor deviation",
+        "Seeking or permitting changes to make an unresponsive bid responsive",
+        "Quantifying minor deviations in monetary terms for comparison"
+      ],
+      "correctAnswer": "C",
+      "explanation": "The regulations state that no changes shall be sought or permitted to make an unresponsive bid responsive."
+    },
+    {
+      "id": 29,
+      "gradeLevel": "GL 15-16",
+      "question": "A bidder who is dissatisfied with a procurement decision intends to seek administrative review. According to BPP Manual Section 102, within what timeframe must the complaint be submitted in writing to the Accounting Officer?",
+      "options": [
+        "5 working days from the date of the bid opening",
+        "15 working days from the date the bidder became aware of the circumstances",
+        "21 days from the notification of the \"Letter of Intent.\"",
+        "7 working days from the publication of the results"
+      ],
+      "correctAnswer": "B",
+      "explanation": "BPP Manual 102 stipulates that a complaint must first be submitted in writing to the Accounting Officer within 15 working days of the bidder becoming aware of the grounds for the complaint."
+    },
+    {
+      "id": 30,
+      "gradeLevel": "GL 15-16",
+      "question": "The Quality Based Selection (QBS) method is a specialized procurement process. Under BPP Manual Section 80.2, for which of the following is QBS specifically applied?",
+      "options": [
+        "Routine supply of laboratory consumables with standard market prices",
+        "Assignments where the lowest price is the primary selection criteria",
+        "Complex or highly specialized assignments for which it is difficult to define a precise TOR",
+        "Small works contracts in remote locations with no local contractors"
+      ],
+      "correctAnswer": "C",
+      "explanation": "QBS is reserved for complex or highly specialized assignments where the quality of the service is of overriding importance and the Terms of Reference (TOR) are difficult to define precisely."
+    },
+    {
+      "id": 31,
+      "gradeLevel": "GL 15-16",
+      "question": "The Explanatory Note to FR 2503 provides a critical distinction regarding financial recoveries. It states that a \"Surcharge\":",
+      "options": [
+        "Must always be accompanied by a formal charge of \"Gross Misconduct.\"",
+        "Is only applicable if the officer is also being prosecuted by the EFCC",
+        "Is not a disciplinary measure and can be made even if culpability does not support a disciplinary charge",
+        "Can only be authorized by the Public Accounts Committee"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 2503 clarifies that a surcharge is a recovery mechanism for loss and is not considered a disciplinary measure, regardless of whether disciplinary proceedings are also initiated."
+    },
+    {
+      "id": 32,
+      "gradeLevel": "GL 15-16",
+      "question": "A Ministerial Board of Survey is being constituted to inspect unserviceable equipment. According to FR 2621 (iii), which official is LEGALLY BARRED from membership?",
+      "options": [
+        "A representative of the Auditor-General",
+        "The Storekeeper of the unit being surveyed",
+        "A technical officer from the Ministry of Works",
+        "The Head of the Internal Audit Unit"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 2621 (iii) explicitly prohibits the transport officer, storekeeper, or other stores officials of the affected unit from serving on the Board."
+    },
+    {
+      "id": 33,
+      "gradeLevel": "GL 15-16",
+      "question": "In the event of a loss of stores, FR 2603 (a) mandates that the officer in charge must report the incident to the Head of Department within what maximum timeframe?",
+      "options": [
+        "Not later than three (3) days",
+        "Within 24 hours",
+        "Within 7 working days",
+        "Immediately upon discovery"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Any loss of stores must be reported to the Head of Department or Unit not later than three days."
+    },
+    {
+      "id": 34,
+      "gradeLevel": "GL 15-16",
+      "question": "The implementation of the Government Integrated Financial Management Information System (GIFMIS) is a core part of public finance reform. According to ICAN (page 206), what is its primary objective?",
+      "options": [
+        "To replace all internal auditors with automated software",
+        "To modernize fiscal processes and improve Public Expenditure Management through IT",
+        "To allow MDAs to open multiple private bank accounts for ease of operation",
+        "To eliminate the need for the annual Medium-Term Expenditure Framework"
+      ],
+      "correctAnswer": "B",
+      "explanation": "GIFMIS is an IT-based system designed to modernize fiscal processes, enhance accountability, and improve expenditure management across MDAs."
+    },
+    {
+      "id": 35,
+      "gradeLevel": "GL 15-16",
+      "question": "According to FR 2935, at what point is a payment to a contractor officially classified as a \"delayed payment\" that may attract interest?",
+      "options": [
+        "If unpaid 14 days after the job completion",
+        "If unpaid for more than sixty (60) days from the date of submission/authentication",
+        "If not settled before the end of the financial year",
+        "If the voucher remains in the Internal Audit Unit for more than 48 hours"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 2935 stipulates that any payment due for more than 60 days from the date of submission or authentication shall be deemed a delayed payment."
+    },
+    {
+      "id": 36,
+      "gradeLevel": "GL 15-16",
+      "question": "Under the rules for virement in FR 316 (ii), what is the absolute latest point in the budget year that an application for virement can be submitted and approval obtained?",
+      "options": [
+        "On or before December 31st",
+        "The end of the third quarter",
+        "Not later than the tenth month of the budget year",
+        "Within 48 hours of the quarterly warrant issuance"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 316 (ii) requires virement applications to be submitted and approved not later than the tenth month of the budget year."
+    },
+    {
+      "id": 37,
+      "gradeLevel": "GL 15-16",
+      "question": "For procurements valued above the sums prescribed by the Bureau, BPP Manual Section 47.1 requires a bid security in an amount:",
+      "options": [
+        "Exactly 5% of the bid price",
+        "Between 2% and 5% of the bid price",
+        "Not more than 2% of the bid price",
+        "Equal to the value of the mobilization fee"
+      ],
+      "correctAnswer": "C",
+      "explanation": "BPP Manual 47.1 states that bid security shall be in an amount not more than 2% of the bid price."
+    },
+    {
+      "id": 38,
+      "gradeLevel": "GL 15-16",
+      "question": "How are \"Arrears of Revenue\" specifically defined for reporting purposes in FR 225?",
+      "options": [
+        "Revenue uncollected 30 days after the invoice date",
+        "Revenue collectable in a year which remains uncollected three months after the year ends",
+        "Any revenue that has been formally classified as \"Abandoned\" by the Accountant-General",
+        "Monies uncollected due to the negligence of a Revenue Collector"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 225 defines arrears as revenue collectable during a year but which remains uncollected three months after the close of that financial year."
+    },
+    {
+      "id": 39,
+      "gradeLevel": "GL 15-16",
+      "question": "To prevent fraud and maintain the TSA principle, FR 713 states that an officer shall be deemed to have \"fraudulent intention\" if they:",
+      "options": [
+        "Fail to reconcile the bank statement within 7 days",
+        "Pay public money into a private bank account",
+        "Authorize a virement in the tenth month of the year",
+        "Accept a bank draft instead of an electronic transfer"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 713 strictly prohibits paying personal money into a government account or public money into a private bank account, classifying such acts as showing fraudulent intention."
+    },
+    {
+      "id": 40,
+      "gradeLevel": "GL 15-16",
+      "question": "In the strategic planning of procurement, BPP Manual Section 29.1 asserts that the very first and most fundamental question to be answered is:",
+      "options": [
+        "Which competitive procurement method should be used?",
+        "How can qualified vendors be located?",
+        "Does the entity really Need this activity?",
+        "What are the ethical questions to be considered?"
+      ],
+      "correctAnswer": "C",
+      "explanation": "BPP Manual 29.1 states that procurement planning starts with a needs assessment, asking the fundamental question: \"Does the entity really Need this activity?\"."
+    },
+    {
+      "id": 41,
+      "gradeLevel": "GL 15-16",
+      "question": "Under BPP Manual Section 33.1, a Ministry may resort to \"Force Account\" (Direct Labour) for constructing and maintaining works only under specific circumstances. Which of the following is a valid condition?",
+      "options": [
+        "The project cost is less than N1 million",
+        "Works must be carried out without disrupting existing operations",
+        "The contractor requested a mobilization fee exceeding 15%",
+        "The Tenders Board is unable to meet due to a lack of quorum"
+      ],
+      "correctAnswer": "B",
+      "explanation": "BPP Manual 33.1 lists conditions for Force Account, including when works must be carried out without disrupting existing operations or in remote locations where costs for outside contractors are too high."
+    },
+    {
+      "id": 42,
+      "gradeLevel": "GL 15-16",
+      "question": "A Director is finalizing his retirement documents. He claims that his financial accountability for his tenure ends once the new Director signs the handing-over notes. According to FR 111 (c):",
+      "options": [
+        "Liability is shared 50/50 with the successor",
+        "Accountability does not cease and he may be called upon at any time to account for his tenure",
+        "Liability is extinguished after 90 days",
+        "Accountability ceases only if a Board of Survey was conducted before he left"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 111 (c) is explicit: An Accounting Officer’s accountability does not cease by virtue of his leaving office and he remains responsible for his tenure indefinitely."
+    },
+    {
+      "id": 43,
+      "gradeLevel": "GL 15-16",
+      "question": "When an officer is transferred between ministries, FR 1514 (i) mandates the issuance of which document under confidential cover to the new ministry?",
+      "options": [
+        "Record of Service",
+        "Last Pay Certificate (LPC) and a certified true copy of Personal Emolument Records",
+        "A letter of non-indebtedness from the Internal Auditor",
+        "Clearance from the Federal Civil Service Commission"
+      ],
+      "correctAnswer": "B",
+      "explanation": "FR 1514 (i) requires that an LPC and certified true copy of Personal Emolument Records be issued when an officer is transferred."
+    },
+    {
+      "id": 44,
+      "gradeLevel": "GL 15-16",
+      "question": "According to FR 2933 (i), what is the maximum percentage of a contract price that a procuring entity is permitted to grant as a mobilization fee?",
+      "options": [
+        "15 per cent",
+        "10 per cent",
+        "20 per cent",
+        "25 per cent"
+      ],
+      "correctAnswer": "A",
+      "explanation": "FR 2933 (i) stipulates that a mobilization fee shall not exceed 15% of the contract price."
+    },
+    {
+      "id": 45,
+      "gradeLevel": "GL 15-16",
+      "question": "During the evaluation of bids, which of the following is classified as a \"Minor Deviation\" that does NOT lead to the automatic rejection of a bid?",
+      "options": [
+        "An unsigned bid form",
+        "The discovery of arithmetical errors",
+        "Unacceptable sub-contracting of major works",
+        "Bid received after the deadline"
+      ],
+      "correctAnswer": "B",
+      "explanation": "BPP Manual 46.7 and ICAN (page 80) list arithmetical errors as minor deviations that can be corrected by the procuring entity."
+    },
+    {
+      "id": 46,
+      "gradeLevel": "GL 15-16",
+      "question": "Under FR 2505 (ii), the convening of a formal Board of Enquiry to investigate a loss of funds is MANDATORY if:",
+      "options": [
+        "The loss is less than N100,000 and the officer admits guilt",
+        "The loss is an isolated incident with no suspicion of system defects",
+        "Fraud is probable or if several officers are involved",
+        "The Accounting Officer is personally surcharged for the loss"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 2505 (ii) mandates a Board of Enquiry if fraud is probable, if the loss is substantial, if several officers are involved, or if responsibility is not clearly defined."
+    },
+    {
+      "id": 47,
+      "gradeLevel": "GL 15-16",
+      "question": "The introduction of the Treasury Single Account (TSA) was primarily intended to address which challenges in the Nigerian public service?",
+      "options": [
+        "The lack of standardized daily estacode rates for overseas tours",
+        "Challenges of transparency, accountability, and corruption",
+        "The delay in the promotion of senior officers",
+        "The need for multiple revenue accounts in commercial banks"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Reform initiatives like TSA, GIFMIS, and IPPIS were introduced to address transparency, accountability, and corruption challenges."
+    },
+    {
+      "id": 48,
+      "gradeLevel": "GL 15-16",
+      "question": "Under the principle of strict classification in FR 417, what is the institutional consequence if an expenditure is incorrectly charged to a vote?",
+      "options": [
+        "The Accountant-General will re-classify it at the end of the year",
+        "The officer will be given 21 days to re-post the entry",
+        "The expenditure shall be disallowed",
+        "The amount is automatically deducted from the officer's salary"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 417 stipulates that expenditure shall be strictly classified and that any expenditure incorrectly charged to a vote shall be disallowed."
+    },
+    {
+      "id": 49,
+      "gradeLevel": "GL 15-16",
+      "question": "In every instance of a hand-over between storekeepers, FR 2433 requires a specific level of verification for items in the \"Valuable and Attractive\" Stores Register. What is the requirement?",
+      "options": [
+        "A 10 per cent test check",
+        "A 50 per cent random sample",
+        "A hundred per cent check",
+        "A verification of all receipts from the last 6 months"
+      ],
+      "correctAnswer": "C",
+      "explanation": "FR 2433 mandates a 100% check of all items in the Valuable and Attractive Stores Register during a hand-over."
+    },
+    {
+      "id": 50,
+      "gradeLevel": "GL 15-16",
+      "question": "Under the IPSAS reporting framework, which of the following is a mandatory component of Accrual Basis General Purpose Financial Statements (GPFS)?",
+      "options": [
+        "A 10-year rolling development plan for the Ministry",
+        "Performance reports as per IPSAS 24 (Comparison of Budget and Actual)",
+        "A list of all contractors blacklisted by the BPP",
+        "A certified copy of the Accounting Officer's personal asset declaration"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Accrual-based GPFS must include performance reports (Comparison of Budget and Actual) in accordance with IPSAS 24"
+    }
+  ]
+};
+
+</script>
+  <script>
+    window.APP_CONFIG = {
+  "mode": "preview",
+  "storageKey": "fr1_preview_v1",
+  "platformHeader": "Emerald Digital Academy Premium CBT",
+  "courseTitle": "Financial Regulations 1",
+  "createdBy": "Jacinta Njideka Ewuzie",
+  "poweredBy": "Powered by Emerald Digital Academy in partnership with Team Catalyst",
+  "candidateMinutes": 25,
+  "reviewMinutes": 5,
+  "sessionPassword": "EDA-FR1-PREVIEW-628417",
+  "maxAttempts": 20
+};
+  </script>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <span class="badge" id="modeBadge"></span>
+      <h1 id="appTitle"></h1>
+      <p id="courseTitle"></p>
+      <div class="credit">Created by: <span id="createdBy"></span></div>
+      <div class="credit small" id="poweredBy"></div>
+    </section>
+
+    <section id="landing" class="card" style="margin-top:16px">
+      <div class="statusRow">
+        <span class="badge" id="sessionMode"></span>
+        <span class="badge">Candidate Timer: <strong>&nbsp;<span id="candidateMinutes"></span> minutes</strong></span>
+        <span class="badge">Review Window: <strong>&nbsp;<span id="reviewMinutes"></span> minutes</strong></span>
+      </div>
+      <div class="notice" style="margin-top:16px">
+        <strong>Exam dashboard rules:</strong> timer is sticky, questions randomize within the chosen grade level, options randomize while answer mapping stays correct, and answers auto-save on this device/browser.
+      </div>
+      <div class="notice" style="margin-top:14px" id="windowInfo"></div>
+      <div class="notice" style="margin-top:14px" id="attemptInfo"></div>
+      <div class="authGrid" style="margin-top:18px">
+        <div class="field">
+          <label for="candidateName">Candidate full name</label>
+          <input id="candidateName" type="text" placeholder="Enter full name" />
+        </div>
+        <div class="field">
+          <label for="sessionPassword">Session password</label>
+          <input id="sessionPassword" type="password" placeholder="Enter session password" />
+        </div>
+        <div class="field">
+          <label for="gradeLevel">Select grade level</label>
+          <select id="gradeLevel">
+            <option value="">Choose grade level</option>
+            <option value="GL 7-10">GL 7–10</option>
+            <option value="GL 12-14">GL 12–14</option>
+            <option value="GL 15-16">GL 15–16</option>
+          </select>
+        </div>
+        <div class="field" style="align-self:end">
+          <button class="primaryBtn" id="startBtn">Start Test</button>
+        </div>
+      </div>
+      <div id="landingMessage"></div>
+    </section>
+
+    <section id="examView" class="hidden">
+      <div class="dashboard">
+        <div class="metric"><span class="label">Candidate Name</span><div class="value" id="candidateMetric"></div></div>
+        <div class="metric"><span class="label">Selected Grade Level</span><div class="value" id="gradeMetric"></div></div>
+        <div class="metric"><span class="label">Question Progress</span><div class="value" id="progressMetric"></div></div>
+        <div class="metric timerBox"><span class="label">Countdown Timer</span><div class="value" id="timer">25:00</div></div>
+        <button class="finishBtn" id="finishBtn">Finish Exam</button>
+      </div>
+
+      <div class="grid layout">
+        <section class="card questionCard">
+          <p class="questionPrompt" id="questionPrompt"></p>
+          <div class="optionList" id="optionList"></div>
+          <div class="navRow">
+            <button class="navBtn" id="prevBtn">Previous</button>
+            <button class="navBtn" id="nextBtn">Next</button>
+          </div>
+        </section>
+
+        <aside class="card palette">
+          <h3 style="margin-top:0">Question Palette</h3>
+          <div class="paletteGrid" id="paletteGrid"></div>
+          <div class="legend">
+            <div class="legendItem"><span class="dot"></span> Not Visited</div>
+            <div class="legendItem"><span class="dot visited"></span> Visited</div>
+            <div class="legendItem"><span class="dot answered"></span> Answered</div>
+            <div class="legendItem"><span class="dot current"></span> Current</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="resultView" class="card hidden" style="margin-top:16px">
+      <div class="statusRow">
+        <span class="badge">Candidate: <strong>&nbsp;<span id="resultName"></span></strong></span>
+        <span class="badge">Grade Level: <strong>&nbsp;<span id="resultGrade"></span></strong></span>
+        <span class="badge">Raw Score: <strong>&nbsp;<span id="resultScore"></span></strong></span>
+        <span class="badge">Performance: <strong>&nbsp;<span id="resultClass"></span></strong></span>
+      </div>
+      <div class="notice" style="margin-top:16px">
+        <strong id="resultTrigger"></strong>
+        <div class="small" id="reviewMeta" style="margin-top:8px"></div>
+        <div id="reviewCountdownWrap" class="small hidden" style="margin-top:8px">
+          Review time left: <strong><span id="reviewCountdown"></span></strong>
+        </div>
+      </div>
+      <div class="resultGrid" style="margin-top:18px">
+        <div class="resultMetric"><h3>Percentage</h3><p id="resultPercent"></p></div>
+        <div class="resultMetric"><h3>Correct</h3><p id="metricCorrect"></p></div>
+        <div class="resultMetric"><h3>Wrong</h3><p id="metricWrong"></p></div>
+        <div class="resultMetric"><h3>Unanswered</h3><p id="metricUnanswered"></p></div>
+        <div class="resultMetric"><h3>Submitted</h3><p id="metricSubmitted" style="font-size:1rem"></p></div>
+      </div>
+      <button class="primaryBtn hidden" id="restartPreview" style="margin-top:18px">Restart Preview</button>
+      <div id="reviewList" style="margin-top:18px"></div>
+    </section>
+
+    <section id="lockView" class="card lockView hidden" style="margin-top:16px">
+      <h2 id="lockTitle"></h2>
+      <p id="lockMessage" class="small"></p>
+    </section>
+
+    <div id="submitModal" class="modalBackdrop hidden">
+      <div class="modal">
+        <h3>Confirm Submission</h3>
+        <p class="small">Review this summary before final submission.</p>
+        <div class="kv"><span>Total Questions</span><strong id="summaryTotal"></strong></div>
+        <div class="kv"><span>Answered Questions</span><strong id="summaryAnswered"></strong></div>
+        <div class="kv"><span>Unanswered Questions</span><strong id="summaryUnanswered"></strong></div>
+        <div class="kv"><span>Time Remaining</span><strong id="summaryTime"></strong></div>
+        <div class="modalActions">
+          <button class="ghostBtn" id="closeModalBtn">Return to Exam</button>
+          <button class="dangerBtn" id="confirmSubmitBtn">Submit Examination</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="footerNote">Emerald Digital Academy in partnership with Team Catalyst.</p>
+  </main>
+  <script>
+const APP = {
+  config: window.APP_CONFIG,
+  mode: window.APP_CONFIG.mode,
+  bank: window.QUESTION_BANK,
+  key: `eda_${window.APP_CONFIG.storageKey}`,
+  state: null,
+  timerId: null,
+  reviewTimerId: null,
+};
+
+const $ = (id) => document.getElementById(id);
+const nowMs = () => Date.now();
+const addMinutes = (ms, minutes) => ms + minutes * 60 * 1000;
+const shuffle = (items) => {
+  const arr = items.map(item => ({...item}));
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+};
+const formatTime = (ms) => {
+  const safe = Math.max(0, ms);
+  const total = Math.floor(safe / 1000);
+  const minutes = String(Math.floor(total / 60)).padStart(2, "0");
+  const seconds = String(total % 60).padStart(2, "0");
+  return `${minutes}:${seconds}`;
+};
+const formatDateTime = (ms) => {
+  if (!ms) return "—";
+  return new Date(ms).toLocaleString();
+};
+const percent = (n, total) => total ? Math.round((n / total) * 100) : 0;
+const classify = (scorePct) => {
+  if (scorePct >= 80) return "Excellent";
+  if (scorePct >= 70) return "Very Good";
+  if (scorePct >= 60) return "Good";
+  if (scorePct >= 50) return "Fair";
+  return "Needs Improvement";
+};
+
+function saveState() {
+  localStorage.setItem(APP.key, JSON.stringify(APP.state));
+}
+
+function loadState() {
+  const raw = localStorage.getItem(APP.key);
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch { return null; }
+}
+
+function getQuestionBank(gradeLevel) {
+  return APP.bank[gradeLevel] || [];
+}
+
+function randomizeQuestion(question, index) {
+  const taggedOptions = question.options.map((text, optionIndex) => ({
+    text,
+    originalLetter: ["A", "B", "C", "D"][optionIndex],
+  }));
+  const shuffledOptions = shuffle(taggedOptions);
+  return {
+    id: question.id,
+    displayId: index + 1,
+    gradeLevel: question.gradeLevel,
+    question: question.question,
+    explanation: question.explanation,
+    shuffledOptions,
+    correctOptionIndex: shuffledOptions.findIndex(opt => opt.originalLetter === question.correctAnswer),
+  };
+}
+
+function buildSessionQuestions(gradeLevel) {
+  const source = getQuestionBank(gradeLevel);
+  if (source.length !== 50) throw new Error(`Expected 50 questions for ${gradeLevel}, found ${source.length}.`);
+  return shuffle(source).map((q, index) => randomizeQuestion(q, index));
+}
+
+function computeEndTime(startedAt) {
+  const candidateEnd = addMinutes(startedAt, APP.config.candidateMinutes);
+  if (APP.mode === "premium" && APP.config.hardCutoff) {
+    return Math.min(candidateEnd, new Date(APP.config.hardCutoff).getTime());
+  }
+  return candidateEnd;
+}
+
+function computeReviewEnd(submittedAt) {
+  const base = addMinutes(submittedAt, APP.config.reviewMinutes);
+  if (APP.mode === "premium" && APP.config.hardCutoff) {
+    return Math.min(base, new Date(APP.config.hardCutoff).getTime());
+  }
+  return base;
+}
+
+function withinPremiumWindow() {
+  if (APP.mode !== "premium") return true;
+  const current = nowMs();
+  const start = new Date(APP.config.examStartTime).getTime();
+  const cutoff = new Date(APP.config.hardCutoff).getTime();
+  return current >= start && current < cutoff;
+}
+
+function premiumExpired() {
+  return APP.mode === "premium" && nowMs() >= new Date(APP.config.hardCutoff).getTime();
+}
+
+function attemptsUsed() {
+  return Number(localStorage.getItem(`${APP.key}_attempts`) || "0");
+}
+
+function incrementAttempts() {
+  const next = attemptsUsed() + 1;
+  localStorage.setItem(`${APP.key}_attempts`, String(next));
+  return next;
+}
+
+function clearPreviewSession() {
+  localStorage.removeItem(APP.key);
+}
+
+function renderLanding(message = "") {
+  $("landing").classList.remove("hidden");
+  $("examView").classList.add("hidden");
+  $("resultView").classList.add("hidden");
+  $("lockView").classList.add("hidden");
+  $("landingMessage").innerHTML = message || "";
+  $("attemptInfo").textContent = APP.mode === "preview"
+    ? `Attempts used: ${attemptsUsed()} / ${APP.config.maxAttempts}`
+    : "One attempt only";
+  $("sessionMode").textContent = APP.mode === "preview" ? "Preview Mode" : "Premium Live Mode";
+  $("windowInfo").textContent = APP.mode === "preview"
+    ? "Preview allows up to 20 attempts. No absolute session lock is enforced."
+    : `Live access window: ${APP.config.examStartTime} to ${APP.config.hardCutoff}`;
+}
+
+function renderLock(title, message) {
+  $("landing").classList.add("hidden");
+  $("examView").classList.add("hidden");
+  $("resultView").classList.add("hidden");
+  $("lockView").classList.remove("hidden");
+  $("lockTitle").textContent = title;
+  $("lockMessage").textContent = message;
+}
+
+function initFreshState(attemptNumber = 1) {
+  APP.state = {
+    version: 1,
+    mode: APP.mode,
+    courseTitle: APP.config.courseTitle,
+    createdBy: APP.config.createdBy,
+    attemptNumber,
+    examCompleted: false,
+    gradeLevel: "",
+    candidateName: "",
+    startedAt: null,
+    endAt: null,
+    submittedAt: null,
+    reviewEndAt: null,
+    currentIndex: 0,
+    answers: {},
+    visited: {},
+    questions: [],
+  };
+  saveState();
+}
+
+function startExam() {
+  const name = $("candidateName").value.trim();
+  const gradeLevel = $("gradeLevel").value;
+  const password = $("sessionPassword").value.trim();
+
+  if (!window.QUESTION_BANK || typeof window.QUESTION_BANK !== "object") {
+    return renderLanding(`<div class="banner">Question bank failed to load. Keep <strong>questions-bank.js</strong> in the same folder as this file and reopen the page.</div>`);
+  }
+  if (!name || !gradeLevel || !password) {
+    return renderLanding(`<div class="banner">Please enter full name, grade level, and session password.</div>`);
+  }
+  if (password !== APP.config.sessionPassword) {
+    return renderLanding(`<div class="banner">Invalid session password.</div>`);
+  }
+  if (!Array.isArray(window.QUESTION_BANK[gradeLevel]) || window.QUESTION_BANK[gradeLevel].length === 0) {
+    return renderLanding(`<div class="banner">No questions were found for the selected grade level.</div>`);
+  }
+  if (APP.mode === "preview" && attemptsUsed() >= APP.config.maxAttempts) {
+    return renderLock("Preview limit reached", `This preview has already been used ${APP.config.maxAttempts} times on this device/browser.`);
+  }
+  if (APP.mode === "premium") {
+    if (premiumExpired()) {
+      return renderLock("This CBT session has expired.", "The official hard cutoff time has passed.");
+    }
+    if (!withinPremiumWindow()) {
+      return renderLanding(`<div class="banner">This premium session is not currently open. It becomes active at ${APP.config.examStartTime}.</div>`);
+    }
+    const existing = loadState();
+    if (existing?.examCompleted) {
+      return renderLock("This attempt has already been used.", "A completed premium attempt cannot be reopened or restarted.");
+    }
+  }
+
+  let sessionQuestions;
+  try {
+    sessionQuestions = buildSessionQuestions(gradeLevel);
+  } catch (error) {
+    return renderLanding(`<div class="banner">${error.message}</div>`);
+  }
+
+  const attemptNumber = APP.mode === "preview" ? attemptsUsed() + 1 : 1;
+  initFreshState(attemptNumber);
+  if (APP.mode === "preview") {
+    localStorage.setItem(`${APP.key}_attempts`, String(attemptNumber));
+  }
+  APP.state.candidateName = name;
+  APP.state.gradeLevel = gradeLevel;
+  APP.state.questions = sessionQuestions;
+  APP.state.startedAt = nowMs();
+  APP.state.endAt = computeEndTime(APP.state.startedAt);
+  APP.state.visited[0] = true;
+  saveState();
+  renderExam();
+}
+
+function answeredCount() {
+  return Object.keys(APP.state.answers).length;
+}
+
+function unansweredCount() {
+  return APP.state.questions.length - answeredCount();
+}
+
+function currentQuestion() {
+  return APP.state.questions[APP.state.currentIndex];
+}
+
+function paletteStatus(index) {
+  if (index === APP.state.currentIndex) return "current";
+  if (APP.state.answers[index] !== undefined) return "answered";
+  if (APP.state.visited[index]) return "visited";
+  return "notVisited";
+}
+
+function goToQuestion(index) {
+  APP.state.currentIndex = index;
+  APP.state.visited[index] = true;
+  saveState();
+  renderExam();
+}
+
+function selectAnswer(index) {
+  APP.state.answers[APP.state.currentIndex] = index;
+  saveState();
+  renderExam();
+}
+
+function submitExam(trigger = "manual") {
+  if (APP.state.examCompleted) return;
+  APP.state.examCompleted = true;
+  APP.state.submittedAt = nowMs();
+  APP.state.reviewEndAt = APP.mode === "premium" ? computeReviewEnd(APP.state.submittedAt) : null;
+  if (APP.mode === "premium") {
+    APP.state.completedLock = true;
+  }
+  saveState();
+  closeModal();
+  renderResults(trigger);
+}
+
+function scoreSession() {
+  let correct = 0;
+  const items = APP.state.questions.map((question, index) => {
+    const selectedIndex = APP.state.answers[index];
+    const isCorrect = selectedIndex === question.correctOptionIndex;
+    if (isCorrect) correct += 1;
+    return {
+      index,
+      question,
+      selectedIndex,
+      isCorrect,
+      unanswered: selectedIndex === undefined,
+    };
+  });
+  const wrong = items.filter(item => !item.unanswered && !item.isCorrect).length;
+  const unanswered = items.filter(item => item.unanswered).length;
+  const scorePct = percent(correct, APP.state.questions.length);
+  return { correct, wrong, unanswered, scorePct, classification: classify(scorePct), items };
+}
+
+function updateTimerText() {
+  if (!$("timer")) return;
+  const timeLeft = APP.state.examCompleted ? 0 : APP.state.endAt - nowMs();
+  $("timer").textContent = formatTime(timeLeft);
+  if (!$("timeRemainingText")) return;
+  $("timeRemainingText").textContent = formatTime(timeLeft);
+}
+
+function tick() {
+  if (!APP.state) return;
+  if (APP.mode === "premium" && premiumExpired()) {
+    if (!APP.state.examCompleted) {
+      submitExam("hard-cutoff");
+      return;
+    }
+    renderLock("This CBT session has expired.", "The review window and session access are now closed.");
+    return;
+  }
+  if (!APP.state.examCompleted) {
+    updateTimerText();
+    if (nowMs() >= APP.state.endAt) {
+      submitExam("timer");
+      return;
+    }
+  }
+}
+
+function bindExamActions() {
+  $("prevBtn").onclick = () => goToQuestion(Math.max(0, APP.state.currentIndex - 1));
+  $("nextBtn").onclick = () => goToQuestion(Math.min(APP.state.questions.length - 1, APP.state.currentIndex + 1));
+  $("finishBtn").onclick = () => openSubmitModal();
+}
+
+function renderExam() {
+  $("landing").classList.add("hidden");
+  $("resultView").classList.add("hidden");
+  $("lockView").classList.add("hidden");
+  $("examView").classList.remove("hidden");
+
+  $("candidateMetric").textContent = APP.state.candidateName;
+  $("gradeMetric").textContent = APP.state.gradeLevel;
+  $("progressMetric").textContent = `${answeredCount()}/${APP.state.questions.length} Answered`;
+  updateTimerText();
+
+  const q = currentQuestion();
+  $("questionPrompt").textContent = q.question;
+  const optionsHtml = q.shuffledOptions.map((option, index) => {
+    const checked = APP.state.answers[APP.state.currentIndex] === index ? "checked" : "";
+    const selected = checked ? "selected" : "";
+    return `
+      <label class="option ${selected}">
+        <input type="radio" name="answer" value="${index}" ${checked}>
+        <div>
+          <strong>${String.fromCharCode(65 + index)}.</strong>
+          <span>${option.text}</span>
+        </div>
+      </label>`;
+  }).join("");
+  $("optionList").innerHTML = optionsHtml;
+  [...document.querySelectorAll('input[name="answer"]')].forEach(input => {
+    input.addEventListener("change", (event) => selectAnswer(Number(event.target.value)));
+  });
+
+  $("prevBtn").disabled = APP.state.currentIndex === 0;
+  $("nextBtn").disabled = APP.state.currentIndex === APP.state.questions.length - 1;
+
+  $("paletteGrid").innerHTML = APP.state.questions.map((_, index) => {
+    const status = paletteStatus(index);
+    const className = status === "notVisited" ? "" : status;
+    return `<button class="pill ${className}" data-index="${index}">${index + 1}</button>`;
+  }).join("");
+  [...document.querySelectorAll(".pill")].forEach(button => {
+    button.addEventListener("click", () => goToQuestion(Number(button.dataset.index)));
+  });
+
+  bindExamActions();
+  clearInterval(APP.timerId);
+  APP.timerId = setInterval(tick, 1000);
+}
+
+function openSubmitModal() {
+  const unanswered = unansweredCount();
+  $("summaryTotal").textContent = APP.state.questions.length;
+  $("summaryAnswered").textContent = answeredCount();
+  $("summaryUnanswered").textContent = unanswered;
+  $("summaryTime").textContent = formatTime(APP.state.endAt - nowMs());
+  $("submitModal").classList.remove("hidden");
+}
+
+function closeModal() {
+  $("submitModal").classList.add("hidden");
+}
+
+function renderResults(trigger = "manual") {
+  clearInterval(APP.timerId);
+  const summary = scoreSession();
+
+  if (APP.mode === "premium") {
+    const reviewExpired = APP.state.reviewEndAt && nowMs() >= APP.state.reviewEndAt;
+    if (premiumExpired() || reviewExpired) {
+      return renderLock("This CBT session has expired.", "The review window is closed and the CBT is fully locked.");
+    }
+  }
+
+  $("landing").classList.add("hidden");
+  $("examView").classList.add("hidden");
+  $("lockView").classList.add("hidden");
+  $("resultView").classList.remove("hidden");
+
+  $("resultName").textContent = APP.state.candidateName;
+  $("resultGrade").textContent = APP.state.gradeLevel;
+  $("resultScore").textContent = `${summary.correct}/${APP.state.questions.length}`;
+  $("resultPercent").textContent = `${summary.scorePct}%`;
+  $("resultClass").textContent = summary.classification;
+  $("metricCorrect").textContent = summary.correct;
+  $("metricWrong").textContent = summary.wrong;
+  $("metricUnanswered").textContent = summary.unanswered;
+  $("metricSubmitted").textContent = formatDateTime(APP.state.submittedAt);
+  $("resultTrigger").textContent = trigger === "manual"
+    ? "Submitted successfully."
+    : trigger === "timer"
+      ? "Auto-submitted when the personal timer reached 00:00."
+      : "Auto-submitted because the premium hard cutoff was reached.";
+
+  const reviewNote = APP.mode === "premium"
+    ? `Review access ends at ${formatDateTime(APP.state.reviewEndAt)}.`
+    : "Preview review remains available until you restart.";
+  $("reviewMeta").textContent = reviewNote;
+
+  $("reviewList").innerHTML = summary.items.map((item, idx) => {
+    const selectedLabel = item.unanswered ? "Unanswered" : `${String.fromCharCode(65 + item.selectedIndex)}. ${item.question.shuffledOptions[item.selectedIndex].text}`;
+    const correctLabel = `${String.fromCharCode(65 + item.question.correctOptionIndex)}. ${item.question.shuffledOptions[item.question.correctOptionIndex].text}`;
+    return `
+      <article class="reviewItem">
+        <h4>Question ${idx + 1}</h4>
+        <p>${item.question.question}</p>
+        <div class="choiceTag ${item.isCorrect ? "correct" : item.unanswered ? "missed" : "wrong"}">Your answer: ${selectedLabel}</div>
+        <div class="choiceTag correct">Correct answer: ${correctLabel}</div>
+        <p class="small"><strong>Explanation:</strong> ${item.question.explanation}</p>
+      </article>
+    `;
+  }).join("");
+
+  if (APP.mode === "premium") {
+    clearInterval(APP.reviewTimerId);
+    APP.reviewTimerId = setInterval(() => {
+      if (premiumExpired() || nowMs() >= APP.state.reviewEndAt) {
+        clearInterval(APP.reviewTimerId);
+        renderLock("This CBT session has expired.", "The review window is closed and the CBT is fully locked.");
+      } else {
+        $("reviewCountdown").textContent = formatTime(APP.state.reviewEndAt - nowMs());
+      }
+    }, 1000);
+    $("reviewCountdown").textContent = formatTime(APP.state.reviewEndAt - nowMs());
+    $("reviewCountdownWrap").classList.remove("hidden");
+  } else {
+    $("reviewCountdownWrap").classList.add("hidden");
+  }
+
+  $("restartPreview").classList.toggle("hidden", APP.mode !== "preview");
+  $("restartPreview").onclick = () => {
+    if (APP.mode !== "preview") return;
+    closeModal();
+    clearPreviewSession();
+    APP.state = null;
+    renderLanding('<div class="notice"><strong>Preview reset:</strong> you can start another attempt while attempts remain.</div>');
+  };
+}
+
+function resumeState() {
+  const saved = loadState();
+  if (!saved) return false;
+  APP.state = saved;
+
+  if (APP.mode === "premium" && premiumExpired()) {
+    return renderLock("This CBT session has expired.", "The official session cutoff time has passed.");
+  }
+
+  if (APP.state.examCompleted) {
+    return renderResults("manual");
+  }
+
+  renderExam();
+  return true;
+}
+
+function enforcePremiumEntryRules() {
+  if (APP.mode !== "premium") return false;
+  if (premiumExpired()) {
+    renderLock("This CBT session has expired.", "The official session cutoff time has passed.");
+    return true;
+  }
+  const existing = loadState();
+  if (existing?.examCompleted) {
+    APP.state = existing;
+    const reviewExpired = !existing.reviewEndAt || nowMs() >= existing.reviewEndAt || premiumExpired();
+    if (reviewExpired) {
+      renderLock("This attempt has already been used.", "The premium session has already been completed and cannot be reopened.");
+      return true;
+    }
+    renderResults("manual");
+    return true;
+  }
+  return false;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  $("appTitle").textContent = APP.config.platformHeader;
+  $("courseTitle").textContent = APP.config.courseTitle;
+  $("createdBy").textContent = APP.config.createdBy;
+  $("poweredBy").textContent = APP.config.poweredBy;
+  $("modeBadge").textContent = APP.mode === "preview" ? "Preview Version" : "Premium Version";
+  $("candidateMinutes").textContent = String(APP.config.candidateMinutes);
+  $("reviewMinutes").textContent = String(APP.config.reviewMinutes);
+  $("startBtn").onclick = startExam;
+  $("closeModalBtn").onclick = closeModal;
+  $("confirmSubmitBtn").onclick = () => submitExam("manual");
+
+  if (enforcePremiumEntryRules()) return;
+  if (resumeState()) return;
+
+  renderLanding();
+
+  history.pushState(null, "", location.href);
+  window.addEventListener("popstate", () => history.pushState(null, "", location.href));
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && APP.state && !APP.state.examCompleted) tick();
+  });
+});
+</script>
+</body>
+</html>
